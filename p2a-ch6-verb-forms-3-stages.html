@@ -1424,7 +1424,7 @@
     </div>
   </div>
 
-  <!-- STAGE 3 LEADERBOARD (龍虎榜) MODAL -->
+  <!-- STAGE 3 HALL OF FAME MODAL -->
   <div class="modal-backdrop" id="leaderboard-modal" onclick="if(event.target===this) toggleLeaderboardModal(false)">
     <div class="modal-card" id="leaderboard-modal-card" style="max-width:860px;"></div>
   </div>
@@ -2623,6 +2623,14 @@
 
     function setTeamName(teamIdx, value) {
       state.s3TeamNames[teamIdx] = value;
+      if (teamIdx === 0) {
+        const btn = document.getElementById("s3-start-r1-btn");
+        if (btn) {
+          const job1 = getJob(state.s3TeamJobs[0]);
+          const display = (value || "").trim() || job1.short;
+          btn.textContent = `🚦 Start Round 1: ${job1.icon} ${display} (${state.s3Duration}s)`;
+        }
+      }
     }
 
     function getTeamDisplayName(teamIdx) {
@@ -2800,17 +2808,20 @@
             </div>
           </div>
 
-          <p class="setup-section-title" style="text-align:center;">2. Enter Player / Team Names &amp; Choose Jobs:</p>
+          <p class="setup-section-title" style="text-align:center;">2. Enter Player Names &amp; Choose Avatar Jobs:</p>
           <div class="teams-setup-grid">
             <div class="team-picker-card t1">
               <div style="font-size:1.15rem; font-weight:900; color:#B43E28;">
-                🔴 Team 1 (Round 1): ${job1.icon} ${job1.label}
+                🔴 Player 1 (Round 1): ${job1.icon} ${job1.short}
               </div>
               <div class="team-name-wrap">
+                <label style="display:block; font-size:0.86rem; font-weight:900; color:#B43E28; margin-bottom:4px;">
+                  ✏️ Player 1 Name (saved to Hall of Fame):
+                </label>
                 <input type="text"
                   class="team-name-input"
                   maxlength="24"
-                  placeholder="Player / Team 1 Name (e.g. Amy / Group A)"
+                  placeholder="Type Player 1 Name (e.g. Amy)"
                   value="${escapeHtml(state.s3TeamNames[0])}"
                   oninput="setTeamName(0, this.value)" />
               </div>
@@ -2819,13 +2830,16 @@
 
             <div class="team-picker-card t2">
               <div style="font-size:1.15rem; font-weight:900; color:#1B5461;">
-                🔵 Team 2 (Round 2): ${job2.icon} ${job2.label}
+                🔵 Player 2 (Round 2): ${job2.icon} ${job2.short}
               </div>
               <div class="team-name-wrap">
+                <label style="display:block; font-size:0.86rem; font-weight:900; color:#1B5461; margin-bottom:4px;">
+                  ✏️ Player 2 Name (saved to Hall of Fame):
+                </label>
                 <input type="text"
                   class="team-name-input"
                   maxlength="24"
-                  placeholder="Player / Team 2 Name (e.g. Ben / Group B)"
+                  placeholder="Type Player 2 Name (e.g. Ben)"
                   value="${escapeHtml(state.s3TeamNames[1])}"
                   oninput="setTeamName(1, this.value)" />
               </div>
@@ -2834,11 +2848,11 @@
           </div>
 
           <div style="display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
-            <button type="button" class="primary-cta" onclick="startTeamTurn(0)">
-              🚦 Start Round 1: ${job1.icon} ${job1.short} (${state.s3Duration}s)
+            <button type="button" id="s3-start-r1-btn" class="primary-cta" onclick="startTeamTurn(0)">
+              🚦 Start Round 1: ${job1.icon} ${(state.s3TeamNames[0] || "").trim() ? escapeHtml(state.s3TeamNames[0].trim()) : job1.short} (${state.s3Duration}s)
             </button>
             <button type="button" class="lb-open-btn" onclick="toggleLeaderboardModal(true)">
-              🏆 龍虎榜 Hall of Fame ${lbCount > 0 ? `(${lbCount})` : ""}
+              🏆 Hall of Fame ${lbCount > 0 ? `(${lbCount})` : ""}
             </button>
           </div>
         `;
@@ -2886,7 +2900,7 @@
             </h2>
             <div style="margin-bottom:14px;">
               <span class="stat-pill" style="background:#EAF8F0; border:2px solid #9BD6B4; color:#19673B;">
-                ✅ Saved to 龍虎榜 Hall of Fame!
+                ✅ Saved to Hall of Fame!
               </span>
             </div>
 
@@ -2914,7 +2928,7 @@
                 ⚙️ Change Players / Time
               </button>
               <button type="button" class="lb-open-btn" onclick="toggleLeaderboardModal(true)">
-                🏆 View 龍虎榜 (${lbCount})
+                🏆 View Hall of Fame (${lbCount})
               </button>
               <button type="button" class="primary-cta" onclick="startTeamTurn(0)">
                 🔄 Play Rematch (${state.s3Duration}s)
@@ -3013,7 +3027,7 @@
     }
 
     // =========================================================================
-    // 11. STAGE 3 LEADERBOARD (龍虎榜 · LOCALSTORAGE)
+    // 11. STAGE 3 HALL OF FAME (LOCALSTORAGE)
     // =========================================================================
     const LEADERBOARD_KEY = "p2a_ch6_s3_leaderboard_v1";
     let leaderboardMemoryFallback = [];
@@ -3096,7 +3110,7 @@
     }
 
     function clearLeaderboard() {
-      if (!confirm("Clear all Stage 3 龍虎榜 records? This cannot be undone.")) return;
+      if (!confirm("Clear all Stage 3 Hall of Fame records? This cannot be undone.")) return;
       playSound("pop");
       saveLeaderboard([]);
       renderLeaderboardModal();
@@ -3122,7 +3136,7 @@
       if (sorted.length === 0) return;
       const filterLabel = state.s3LeaderboardFilter === "all" ? "All" : `${state.s3LeaderboardFilter}s`;
       const lines = [
-        `🏆 Stage 3 龍虎榜 (${filterLabel} Sprint)`,
+        `🏆 Stage 3 Hall of Fame (${filterLabel} Sprint)`,
         ...sorted.map((r, i) => {
           const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
           const combo = r.bestStreak >= 2 ? ` | 🔥${r.bestStreak}` : "";
@@ -3135,7 +3149,7 @@
           const btn = document.getElementById("lb-copy-btn");
           if (btn) {
             btn.textContent = "✅ Copied!";
-            setTimeout(() => { btn.textContent = "📋 Copy 龍虎榜"; }, 1800);
+            setTimeout(() => { btn.textContent = "📋 Copy Hall of Fame"; }, 1800);
           }
         });
       }
@@ -3214,7 +3228,7 @@
       card.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
           <div>
-            <h2 style="margin:0; font-size:1.6rem; font-weight:900;">🏆 Stage 3 龍虎榜 · Hall of Fame</h2>
+            <h2 style="margin:0; font-size:1.6rem; font-weight:900;">🏆 Stage 3 Hall of Fame</h2>
             <p style="margin:3px 0 0; font-size:0.95rem; font-weight:800; color:var(--ink-soft);">
               Records are saved automatically on this device after every Stage 3 match.
             </p>
@@ -3241,7 +3255,7 @@
         ${sorted.length > 0 ? `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:2px solid #E2E8F0;">
             <button type="button" class="tool-pill" id="lb-copy-btn" onclick="copyLeaderboardText()">
-              📋 Copy 龍虎榜
+              📋 Copy Hall of Fame
             </button>
             <button type="button" class="lb-del-btn" style="padding:8px 14px; font-size:0.92rem;" onclick="clearLeaderboard()">
               🗑️ Clear All Records

@@ -2626,17 +2626,15 @@
       if (teamIdx === 0) {
         const btn = document.getElementById("s3-start-r1-btn");
         if (btn) {
-          const job1 = getJob(state.s3TeamJobs[0]);
-          const display = (value || "").trim() || job1.short;
-          btn.textContent = `🚦 Start Round 1: ${job1.icon} ${display} (${state.s3Duration}s)`;
+          const display = (value || "").trim() || "Player 1";
+          btn.textContent = `🚦 Start Round 1: ${display} (${state.s3Duration}s)`;
         }
       }
     }
 
     function getTeamDisplayName(teamIdx) {
       const raw = (state.s3TeamNames[teamIdx] || "").trim();
-      const job = getJob(state.s3TeamJobs[teamIdx]);
-      return raw || job.label;
+      return raw || `Player ${teamIdx + 1}`;
     }
 
     function startTeamTurn(teamIdx) {
@@ -2760,44 +2758,24 @@
 
     function renderStage3() {
       const root = document.getElementById("app-root");
-      const job1 = getJob(state.s3TeamJobs[0]);
-      const job2 = getJob(state.s3TeamJobs[1]);
       const name1 = escapeHtml(getTeamDisplayName(0));
       const name2 = escapeHtml(getTeamDisplayName(1));
       const lbCount = loadLeaderboard().length;
 
       if (state.s3Phase === "setup") {
-        const renderJobsFor = (teamIdx) => {
-          const otherId = state.s3TeamJobs[teamIdx === 0 ? 1 : 0];
-          const selClass = teamIdx === 0 ? "selected-t1" : "selected-t2";
-          return JOBS_ROLES.map(j => {
-            const isSel = state.s3TeamJobs[teamIdx] === j.id;
-            const isTaken = otherId === j.id;
-            return `
-              <button type="button"
-                class="job-choice-btn ${isSel ? selClass : ""}"
-                ${isTaken ? "disabled title='Chosen by other team'" : ""}
-                onclick="pickTeamJob(${teamIdx}, '${j.id}')">
-                <span style="font-size:1.45rem;">${j.icon}</span>
-                <span>${j.short}</span>
-              </button>
-            `;
-          }).join("");
-        };
-
         root.innerHTML = `
           <div style="text-align:center; margin-bottom:16px;">
             <div style="width:150px; height:96px; margin:0 auto 6px;">${SVG_STAGE3}</div>
             <h2 style="margin:0 0 4px; font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:900;">
-              🏁 Stage 3: Team Time Sprint
+              🏁 Stage 3: Speed Time Sprint
             </h2>
             <p style="margin:0; font-size:1.05rem; font-weight:800; color:var(--ink-soft);">
-              Team 1 plays first, then Team 2 tries to beat their score! (No colour highlights in Stage 3!)
+              Player 1 plays first, then Player 2 tries to beat the score! (No colour highlights in Stage 3!)
             </p>
           </div>
 
           <div style="text-align:center;">
-            <p class="setup-section-title">1. Choose Time Limit per Team:</p>
+            <p class="setup-section-title">1. Choose Time Limit:</p>
             <div class="time-selector">
               <button type="button" class="time-card-btn ${state.s3Duration === 30 ? "active" : ""}" onclick="setStage3Duration(30)">
                 ⏱️ 30 Seconds
@@ -2808,48 +2786,40 @@
             </div>
           </div>
 
-          <p class="setup-section-title" style="text-align:center;">2. Enter Player Names &amp; Choose Avatar Jobs:</p>
+          <p class="setup-section-title" style="text-align:center;">2. Enter Player Names:</p>
           <div class="teams-setup-grid">
             <div class="team-picker-card t1">
               <div style="font-size:1.15rem; font-weight:900; color:#B43E28;">
-                🔴 Player 1 (Round 1): ${job1.icon} ${job1.short}
+                🔴 Player 1:
               </div>
               <div class="team-name-wrap">
-                <label style="display:block; font-size:0.86rem; font-weight:900; color:#B43E28; margin-bottom:4px;">
-                  ✏️ Player 1 Name (saved to Hall of Fame):
-                </label>
                 <input type="text"
                   class="team-name-input"
                   maxlength="24"
-                  placeholder="Type Player 1 Name (e.g. Amy)"
+                  placeholder="Type your name / group no."
                   value="${escapeHtml(state.s3TeamNames[0])}"
                   oninput="setTeamName(0, this.value)" />
               </div>
-              <div class="jobs-grid">${renderJobsFor(0)}</div>
             </div>
 
             <div class="team-picker-card t2">
               <div style="font-size:1.15rem; font-weight:900; color:#1B5461;">
-                🔵 Player 2 (Round 2): ${job2.icon} ${job2.short}
+                🔵 Player 2:
               </div>
               <div class="team-name-wrap">
-                <label style="display:block; font-size:0.86rem; font-weight:900; color:#1B5461; margin-bottom:4px;">
-                  ✏️ Player 2 Name (saved to Hall of Fame):
-                </label>
                 <input type="text"
                   class="team-name-input"
                   maxlength="24"
-                  placeholder="Type Player 2 Name (e.g. Ben)"
+                  placeholder="Type your name / group no."
                   value="${escapeHtml(state.s3TeamNames[1])}"
                   oninput="setTeamName(1, this.value)" />
               </div>
-              <div class="jobs-grid">${renderJobsFor(1)}</div>
             </div>
           </div>
 
           <div style="display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
             <button type="button" id="s3-start-r1-btn" class="primary-cta" onclick="startTeamTurn(0)">
-              🚦 Start Round 1: ${job1.icon} ${(state.s3TeamNames[0] || "").trim() ? escapeHtml(state.s3TeamNames[0].trim()) : job1.short} (${state.s3Duration}s)
+              🚦 Start Round 1: ${name1} (${state.s3Duration}s)
             </button>
             <button type="button" class="lb-open-btn" onclick="toggleLeaderboardModal(true)">
               🏆 Hall of Fame ${lbCount > 0 ? `(${lbCount})` : ""}
@@ -2864,19 +2834,19 @@
           <div style="text-align:center; padding:18px 10px;">
             <div style="font-size:3.6rem; margin-bottom:6px;">🔔</div>
             <h2 style="margin:0 0 8px; font-size:2.1rem; font-weight:900;">
-              Time's Up for ${job1.icon} ${name1}!
+              Time's Up for 🔴 ${name1}!
             </h2>
             <div style="display:inline-block; background:var(--coral-soft); border:3.5px solid var(--coral-border); border-radius:24px; padding:16px 32px; margin:10px 0 18px;">
               <div style="font-size:1.05rem; font-weight:900; color:#B43E28;">ROUND 1 SCORE</div>
               <div style="font-size:3rem; font-weight:900; color:var(--ink);">${state.s3Scores[0]} ⭐</div>
             </div>
             <p style="margin:0 0 22px; font-size:1.25rem; font-weight:900; color:#1B5461;">
-              Ready, ${job2.icon} <strong>${name2}</strong>? You have <strong>${state.s3Duration} seconds</strong> to beat ${state.s3Scores[0]}!
+              Ready, 🔵 <strong>${name2}</strong>? You have <strong>${state.s3Duration} seconds</strong> to beat ${state.s3Scores[0]}!
             </p>
             <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
               <button type="button" class="tool-pill" onclick="initStage3Setup()">⚙️ Back to Setup</button>
               <button type="button" class="primary-cta" style="background:linear-gradient(135deg, #3993A6, #256D7B); border-color:#194F5A; box-shadow:0 6px 0 #194F5A;" onclick="startTeamTurn(1)">
-                🚀 Start Round 2: ${job2.icon} ${name2} (${state.s3Duration}s)
+                🚀 Start Round 2: ${name2} (${state.s3Duration}s)
               </button>
             </div>
           </div>
@@ -2888,9 +2858,9 @@
         const s1 = state.s3Scores[0];
         const s2 = state.s3Scores[1];
         let headline = "";
-        if (s1 > s2) headline = `👑 ${job1.icon} ${name1} Win!`;
-        else if (s2 > s1) headline = `👑 ${job2.icon} ${name2} Win!`;
-        else headline = `🤝 Super Tie! Both Teams Win!`;
+        if (s1 > s2) headline = `👑 🔴 ${name1} Wins!`;
+        else if (s2 > s1) headline = `👑 🔵 ${name2} Wins!`;
+        else headline = `🤝 Super Tie! Both Players Win!`;
 
         root.innerHTML = `
           <div style="text-align:center; padding:12px 8px;">
@@ -2906,12 +2876,12 @@
 
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; max-width:680px; margin:0 auto 20px;">
               <div style="background:var(--coral-soft); border:3.5px solid var(--coral-border); border-radius:22px; padding:16px;">
-                <div style="font-size:1.2rem; font-weight:900; color:#B43E28;">${job1.icon} ${name1}</div>
+                <div style="font-size:1.2rem; font-weight:900; color:#B43E28;">🔴 ${name1}</div>
                 <div style="font-size:2.6rem; font-weight:900;">${s1} ⭐</div>
                 ${state.s3BestStreaks[0] >= 2 ? `<div style="font-size:0.9rem; font-weight:800; color:#B43E28;">🔥 Best Combo: ${state.s3BestStreaks[0]}</div>` : ""}
               </div>
               <div style="background:var(--teal-soft); border:3.5px solid var(--teal-border); border-radius:22px; padding:16px;">
-                <div style="font-size:1.2rem; font-weight:900; color:#1B5461;">${job2.icon} ${name2}</div>
+                <div style="font-size:1.2rem; font-weight:900; color:#1B5461;">🔵 ${name2}</div>
                 <div style="font-size:2.6rem; font-weight:900;">${s2} ⭐</div>
                 ${state.s3BestStreaks[1] >= 2 ? `<div style="font-size:0.9rem; font-weight:800; color:#1B5461;">🔥 Best Combo: ${state.s3BestStreaks[1]}</div>` : ""}
               </div>
@@ -2941,8 +2911,8 @@
 
       // Active Playing Phase
       const activeTeam = state.s3ActiveTeam;
-      const activeJob = activeTeam === 0 ? job1 : job2;
       const activeName = activeTeam === 0 ? name1 : name2;
+      const activeBadge = activeTeam === 0 ? "🔴" : "🔵";
       const q = state.s3Queue[state.s3QIndex % state.s3Queue.length];
       const pct = Math.max(0, Math.round((state.s3TimeLeft / state.s3Duration) * 100));
 
@@ -2960,7 +2930,7 @@
               <div style="font-size:0.86rem; font-weight:900; color:#B43E28;">
                 ${activeTeam === 0 ? "👉 NOW PLAYING" : "ROUND 1 DONE"}
               </div>
-              <div style="font-size:1.15rem; font-weight:900;">${job1.icon} ${name1}</div>
+              <div style="font-size:1.15rem; font-weight:900;">🔴 ${name1}</div>
             </div>
             <div class="team-score-num">${state.s3Scores[0]}</div>
           </div>
@@ -2982,7 +2952,7 @@
               <div style="font-size:0.86rem; font-weight:900; color:#1B5461;">
                 ${activeTeam === 1 ? `🎯 BEAT ${state.s3Scores[0]}!` : "UP NEXT"}
               </div>
-              <div style="font-size:1.15rem; font-weight:900;">${job2.icon} ${name2}</div>
+              <div style="font-size:1.15rem; font-weight:900;">🔵 ${name2}</div>
             </div>
             <div class="team-score-num">${state.s3Scores[1]}</div>
           </div>
@@ -2994,7 +2964,7 @@
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
           <span style="font-size:1.05rem; font-weight:900; color:${activeTeam === 0 ? "#B43E28" : "#1B5461"};">
-            ${activeJob.icon} ${activeName} — Your Turn!
+            ${activeBadge} ${activeName} — Your Turn!
           </span>
           ${state.s3Streaks[activeTeam] >= 2 ? `<span class="stat-pill stat-streak">🔥 ${state.s3Streaks[activeTeam]} Combo!</span>` : ""}
         </div>
@@ -3068,14 +3038,11 @@
       const list = loadLeaderboard();
       const now = Date.now();
       [0, 1].forEach(idx => {
-        const job = getJob(state.s3TeamJobs[idx]);
         const otherIdx = idx === 0 ? 1 : 0;
         list.push({
           id: `${now}_${idx}_${Math.random().toString(36).slice(2, 7)}`,
           name: getTeamDisplayName(idx),
-          jobId: job.id,
-          jobIcon: job.icon,
-          jobShort: job.short,
+          playerBadge: idx === 0 ? "🔴" : "🔵",
           score: state.s3Scores[idx],
           bestStreak: state.s3BestStreaks[idx] || 0,
           duration: state.s3Duration,
@@ -3140,7 +3107,7 @@
         ...sorted.map((r, i) => {
           const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
           const combo = r.bestStreak >= 2 ? ` | 🔥${r.bestStreak}` : "";
-          return `${medal} ${r.name} (${r.jobShort}) — ${r.score}⭐ [${r.duration}s${combo}]`;
+          return `${medal} ${r.name} — ${r.score}⭐ [${r.duration}s${combo}]`;
         })
       ];
       const text = lines.join("\n");
@@ -3174,15 +3141,14 @@
                 style="position:absolute; top:8px; right:8px; border:none; background:rgba(255,255,255,0.7); border-radius:8px; padding:2px 7px; font-size:0.78rem; font-weight:900; color:#64748B;">
                 ✕
               </button>
-              <div style="font-size:1.1rem; font-weight:900; margin-bottom:4px;">${medals[i]}</div>
-              <div style="font-size:2.1rem; line-height:1.1;">${r.jobIcon}</div>
-              <div style="font-size:1.12rem; font-weight:900; color:var(--ink); margin:4px 0 2px; word-break:break-word;">
-                ${escapeHtml(r.name)}
+              <div style="font-size:1.15rem; font-weight:900; margin-bottom:4px;">${medals[i]}</div>
+              <div style="font-size:1.22rem; font-weight:900; color:var(--ink); margin:6px 0 4px; word-break:break-word;">
+                ${r.playerBadge || "🏅"} ${escapeHtml(r.name)}
               </div>
-              <div style="font-size:0.82rem; font-weight:800; color:var(--ink-soft); margin-bottom:6px;">
-                ${escapeHtml(r.jobShort)} · ${r.duration}s ${r.bestStreak >= 2 ? `· 🔥${r.bestStreak}` : ""}
+              <div style="font-size:0.84rem; font-weight:800; color:var(--ink-soft); margin-bottom:6px;">
+                ⏱️ ${r.duration}s ${r.bestStreak >= 2 ? `· 🔥${r.bestStreak}` : ""}
               </div>
-              <div style="font-size:1.75rem; font-weight:900; color:#92400E;">${r.score} ⭐</div>
+              <div style="font-size:1.85rem; font-weight:900; color:#92400E;">${r.score} ⭐</div>
             </div>
           `).join("")}
         </div>
@@ -3194,13 +3160,10 @@
             <div class="lb-row">
               <div class="lb-row-left">
                 <span class="lb-rank-badge">#${idx + 4}</span>
-                <span style="font-size:1.4rem;">${r.jobIcon}</span>
+                <span style="font-size:1.2rem;">${r.playerBadge || "🏅"}</span>
                 <div style="min-width:0;">
-                  <div style="font-weight:900; font-size:1.02rem; color:var(--ink); word-break:break-word;">
+                  <div style="font-weight:900; font-size:1.05rem; color:var(--ink); word-break:break-word;">
                     ${escapeHtml(r.name)}
-                  </div>
-                  <div style="font-size:0.8rem; font-weight:800; color:var(--ink-soft);">
-                    ${escapeHtml(r.jobShort)}
                   </div>
                 </div>
               </div>
@@ -3220,7 +3183,7 @@
           <div style="font-size:3rem; margin-bottom:6px;">🏅</div>
           <div style="font-size:1.2rem; font-weight:900; color:var(--ink);">No records yet!</div>
           <div style="font-size:0.96rem; font-weight:800; color:var(--ink-soft); margin-top:4px;">
-            Finish a Stage 3 Team Sprint match and both players will be automatically added here!
+            Finish a Stage 3 Speed Sprint match and both players will be automatically added here!
           </div>
         </div>
       `;

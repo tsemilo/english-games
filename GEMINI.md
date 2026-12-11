@@ -80,8 +80,12 @@
    - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 9. **Google Sites 遊戲大廳同步更新（老師已設定）**：
    - 老師的 Google Sites 編輯器位置：`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit`。
-   - 新遊戲上傳至 `tsemilo/english-games` 後，可協助於 Google Sites 對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 遊戲大廳新增遊戲卡片（含實機畫面截圖、標題、簡短說明與 Play 按鈕；圖片存於 `site-assets/` 供老師上傳）。
+   - 新遊戲上傳至 `tsemilo/english-games-studio` 後，可協助於 Google Sites 對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 遊戲大廳新增遊戲卡片（含實機畫面截圖、標題、簡短說明與 Play 按鈕；圖片存於 `site-assets/` 供老師上傳）。
    - **完成前必檢**：所有 Google Sites 文字編輯完成後，必須截圖並逐一檢查每個標題與說明框，確認無任何重複或錯字才回報完成。
+10. **遊戲完成後主動詢問配套課室字卡（老師已設定）**：
+   - 新遊戲實測並推送到 GitHub 後，主動詢問老師是否要製作配套的「課室字卡」，並**先以文字列出建議的字卡例句／詞語與重點結構標示**，與老師討論確認後才生成。
+   - 依內容自動選用版型（A4 橫向）：**句子為主**採「長條型（1 頁 2 張上下排列）」，**詞語／短內容**採「大字卡（1 頁 2 張左右並排）」。
+   - 全英文簡潔排版、雙色／彩色高亮標示關鍵文法或字根（可視情況加簡短英文小標籤如 `Type 1 · Real`），搭配 **2D 水彩繪本插圖（Base64 內嵌離線版）**，存於 `C:\Users\M\.gemini\antigravity\scratch\english-teaching-hub\materials\flashcards\` 並自動推送 GitHub。
 
 ---
 

@@ -65,3 +65,6 @@ description: >-
 - 生成檔案後，先檢查 HTML 結構完整、無語法錯誤或未閉合標籤。
 - **呼叫 `browser` 子代理進行實測與封面截圖**：開啟生成的 `.html` 檔案，實測**電子黑板（桌面寬螢幕）**與 **iPad 尺寸**下的按鈕大小、觸控間距與排版是否正常、無文字重疊或超出螢幕；確認正常後，順手擷取一張乾淨的 16:9 實機畫面存至 `site-assets/<檔名>_preview.png` 供 Google Sites 卡片使用。
 - 回覆老師時，提供檔案的可點擊連結、實測結果，並簡短說明「電子黑板開啟方式」與「課堂操作小貼士」。
+
+### 6. 自動推送至 GitHub（強制）
+- 每次新增或修改遊戲檔案、封面圖或本技能（`SKILL.md`）後，無需等待老師提醒，自動在 `english-games-studio` 執行 `git pull --rebase`、`git add`、`git commit` 與 `git push origin main`，確保 GitHub Pages 與其他電腦同步為最新版本。

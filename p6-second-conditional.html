@@ -1909,9 +1909,36 @@ function handleOptionClick(opt, btnEl) {
   }
 }
 
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function shuffleBankOptions(bank) {
+  let prevPos = -1;
+  let streak = 0;
+  bank.forEach(q => {
+    q.blanks.forEach(b => {
+      if (b.options.length <= 2) return; // keep Real / Unreal buttons consistent
+      let tries = 0;
+      do {
+        shuffleArray(b.options);
+        tries++;
+      } while (tries < 10 && b.options.indexOf(b.answer) === prevPos && streak >= 1);
+      const pos = b.options.indexOf(b.answer);
+      if (pos === prevPos) streak++;
+      else { prevPos = pos; streak = 1; }
+    });
+  });
+}
+
 function resetStage(tab) {
   const bank = getBank(tab);
   bank.forEach(q => { delete STATE.progress[q.id]; });
+  shuffleBankOptions(bank);
   STATE.idx[tab] = 0;
   STATE.clueOn[tab] = false;
   closeCelebrate();
@@ -2139,7 +2166,10 @@ document.addEventListener('keydown', (e) => {
   else if (e.key.toLowerCase() === 'c') toggleClue();
 });
 
-// Init
+// Init: shuffle verb options so answers are never predictable by position
+shuffleBankOptions(WARMUP_QUESTIONS);
+shuffleBankOptions(STAGE1_QUESTIONS);
+shuffleBankOptions(STAGE2_QUESTIONS);
 renderAll();
 </script>
 </body>

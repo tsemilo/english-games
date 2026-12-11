@@ -4,21 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Hedgie's Ice Cream Catch!</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='24' r='18' fill='%23ffb8c2' stroke='%236b432b' stroke-width='4'/><path d='M18 32 L46 32 L32 60 Z' fill='%23e8a75c' stroke='%236b432b' stroke-width='4' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #432818;
-      --ink-dark: #2c180d;
-      --cream: #fff9ef;
-      --pink: #ffb8c2;
-      --mint: #b8f2da;
+      --ink: #5a3825;
+      --ink-dark: #3d2416;
+      --border-soft: #cfa988;
+      --cream: #fffaf2;
+      --pink: #ffb8c6;
+      --mint: #b8f0d8;
       --choco: #dfb595;
-      --lemon: #fff099;
-      --matcha: #c9e99b;
+      --lemon: #fff0a3;
+      --matcha: #cdeba4;
       --cone: #e8a75c;
       --cone-dark: #c97f32;
-      --sky-top: #dff4ff;
-      --sky-mid: #fff6ec;
-      --sky-bot: #ffe7d6;
+      --sky-top: #e4f4ff;
+      --sky-mid: #fff8ee;
+      --sky-bot: #ffedd9;
     }
 
     * {
@@ -39,9 +44,9 @@
       touch-action: none;
       position: fixed;
       inset: 0;
-      font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Arial Rounded MT Bold", cursive, sans-serif;
+      font-family: "Fredoka", "Nunito", "Arial Rounded MT Bold", "Chalkboard SE", cursive, sans-serif;
       color: var(--ink);
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 58%, var(--sky-bot) 100%);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bot) 100%);
     }
 
     #app {
@@ -53,34 +58,35 @@
       touch-action: none;
     }
 
-    /* Pastel ice cream shop awning along top of home screen */
+    /* Pastel ice cream shop scalloped awning along top of home screen */
     .awning {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 24px;
+      height: 22px;
       background: repeating-linear-gradient(
         90deg,
-        #ff9eb5 0px,
-        #ff9eb5 46px,
-        #fffdf7 46px,
-        #fffdf7 92px
+        #f7aebc 0px,
+        #f7aebc 48px,
+        #fffdf9 48px,
+        #fffdf9 96px
       );
-      border-bottom: 3.5px solid var(--ink);
+      border-bottom: 2.5px solid #d796a4;
       z-index: 2;
-      box-shadow: 0 5px 0 rgba(67, 40, 24, 0.08);
+      box-shadow: 0 4px 10px rgba(90, 56, 37, 0.08);
     }
     .awning::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -12px;
-      height: 12px;
+      bottom: -11px;
+      height: 11px;
       background:
-        radial-gradient(circle at 23px 0, #ff9eb5 11px, transparent 12px) 0 0 / 92px 12px repeat-x,
-        radial-gradient(circle at 69px 0, #fffdf7 11px, transparent 12px) 0 0 / 92px 12px repeat-x;
+        radial-gradient(circle at 24px 0, #f7aebc 10.5px, transparent 11.5px) 0 0 / 96px 11px repeat-x,
+        radial-gradient(circle at 72px 0, #fffdf9 10.5px, transparent 11.5px) 0 0 / 96px 11px repeat-x;
+      filter: drop-shadow(0 2px 0 rgba(190, 126, 138, 0.45));
     }
 
     .screen {
@@ -106,9 +112,9 @@
     }
     .cloud {
       position: absolute;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.82);
       border-radius: 999px;
-      filter: drop-shadow(0 6px 10px rgba(100, 145, 180, 0.1));
+      filter: drop-shadow(0 6px 10px rgba(100, 145, 180, 0.08));
       animation: floatCloud linear infinite;
     }
     .cloud::before, .cloud::after {
@@ -125,25 +131,32 @@
       to   { transform: translateX(calc(100vw + 220px)); }
     }
 
-    /* ==================== HOME SCREEN (Zero-overlap Flex Layout) ==================== */
+    /* ==================== HOME SCREEN (Balanced Storybook Layout, Google Sites 1280x660 Safe) ==================== */
     #home-screen {
-      padding: 38px 18px 10px;
+      padding: 36px 20px 10px;
       justify-content: space-between;
-      gap: clamp(4px, 0.9vh, 10px);
+      gap: clamp(6px, 1.2vh, 12px);
       z-index: 5;
     }
 
-    /* Dedicated top bar row in normal flex flow so it NEVER overlaps title */
+    /* Balanced Top Bar: Left Verb Rules + Right Controls */
     .top-tools {
       position: relative;
       z-index: 10;
-      width: min(1160px, 98vw);
+      width: min(1140px, 96vw);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    .top-tools-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .pill-btn {
@@ -151,32 +164,59 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      border: 3px solid var(--ink);
-      background: #fffdf8;
+      border: 2.5px solid #c49b76;
+      background: #fffdf9;
       color: var(--ink);
       font-family: inherit;
-      font-size: clamp(14px, 1.55vw, 18px);
-      font-weight: 800;
+      font-size: clamp(14px, 1.45vw, 17px);
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--ink);
+      box-shadow: 0 3px 0 rgba(90, 56, 37, 0.16);
       transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
     }
-    .pill-btn:hover { background: #fff5df; }
+    .pill-btn:hover { background: #fff6e6; transform: translateY(-1px); }
     .pill-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(90, 56, 37, 0.16);
     }
-    .pill-btn.hint-btn { background: #ffe875; }
-    .pill-btn.hint-btn:hover { background: #ffdf4d; }
-    .pill-btn.time-30 { background: #d0ebff; }
-    .pill-btn.time-20 { background: #e5dbff; }
-    .pill-btn.speed-slow { background: #d3f9d8; }
-    .pill-btn.speed-normal { background: #ffd8a8; }
+    .pill-btn.hint-btn {
+      background: linear-gradient(180deg, #fff3b5 0%, #ffe380 100%);
+      border-color: #d6a536;
+      color: #5b3b0c;
+      padding: 7px 18px;
+      font-size: clamp(15px, 1.55vw, 18px);
+    }
+    .pill-btn.hint-btn:hover { background: linear-gradient(180deg, #fff6c8 0%, #ffea94 100%); }
+    .pill-btn.time-30 { background: #ffe9d6; border-color: #dfad85; }
+    .pill-btn.time-20 { background: #ede3ff; border-color: #bca6e6; }
+    .pill-btn.speed-slow { background: #e3f7e8; border-color: #93cca3; }
+    .pill-btn.speed-normal { background: #ffe5cc; border-color: #e2aa78; }
+    .pill-btn.voice-pill { background: #efe8ff; border-color: #bda8e3; }
+    .pill-btn.sound-pill { background: #e2f2fc; border-color: #98c3df; }
     .pill-btn.off {
-      background: #ece5dc;
-      color: #8a776a;
+      background: #f0eae2;
+      border-color: #c9bfb4;
+      color: #8f7e70;
+    }
+
+    /* Compact Horizontal Hero Banner Card */
+    .hero-banner {
+      position: relative;
+      z-index: 4;
+      width: min(1140px, 96vw);
+      background: rgba(255, 253, 248, 0.9);
+      border: 3px solid #e6d1b5;
+      border-radius: 26px;
+      padding: clamp(10px, 1.8vh, 18px) clamp(18px, 2.8vw, 34px);
+      box-shadow: 0 8px 24px rgba(105, 68, 36, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 1;
+      min-height: 0;
     }
 
     .hero-wrap {
@@ -184,41 +224,53 @@
       z-index: 3;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 4px;
-      flex-shrink: 0;
+      align-items: flex-start;
+      text-align: left;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .wood-sign {
+      position: relative;
+      background: linear-gradient(180deg, #f3d7b3 0%, #e5be91 55%, #d9ae7e 100%);
+      border: 3px solid #b58253;
+      border-radius: 18px;
+      padding: clamp(8px, 1.3vh, 14px) clamp(18px, 2.2vw, 28px);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 248, 232, 0.65),
+        0 5px 0 rgba(138, 92, 52, 0.25);
     }
 
     .game-title {
       margin: 0;
-      font-size: clamp(26px, 4.3vw, 54px);
-      line-height: 1.06;
-      font-weight: 900;
-      color: #ff5c8a;
+      font-size: clamp(24px, 3.6vw, 46px);
+      line-height: 1.08;
+      font-weight: 700;
+      color: #f4668c;
       text-shadow:
-        -3px -3px 0 var(--ink),
-         3px -3px 0 var(--ink),
-        -3px  3px 0 var(--ink),
-         3px  3px 0 var(--ink),
-         0px  6px 0 var(--ink);
-      letter-spacing: 0.4px;
+        0 2px 0 #fff7ed,
+        -2px -2px 0 #7a422b,
+         2px -2px 0 #7a422b,
+        -2px  2px 0 #7a422b,
+         2px  2px 0 #7a422b,
+         0px  4px 0 rgba(90, 56, 37, 0.35);
+      letter-spacing: 0.3px;
     }
 
     .game-subtitle {
-      margin: 2px 0 0;
+      margin: 0 0 0 6px;
       display: inline-block;
-      background: rgba(255, 255, 255, 0.92);
-      border: 3px solid var(--ink);
+      background: #fffcf5;
+      border: 2.5px solid #dec29e;
       border-radius: 999px;
       padding: 4px 18px;
-      font-size: clamp(14px, 1.8vw, 20px);
-      font-weight: 800;
-      color: var(--ink);
-      box-shadow: 0 3px 0 rgba(67, 40, 24, 0.12);
+      font-size: clamp(14px, 1.55vw, 18px);
+      font-weight: 700;
+      color: #6b4630;
+      box-shadow: 0 3px 0 rgba(120, 82, 48, 0.1);
     }
 
-    /* Centered Hedgie Easter-Egg Showcase */
+    /* Right side of Hero: Earless Hedgie Pushing Mini Ice-Cream Cart */
     .mascot-stage {
       position: relative;
       z-index: 4;
@@ -226,59 +278,58 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-shrink: 1;
-      min-height: 0;
+      flex-shrink: 0;
     }
 
     #home-mascot-canvas {
-      width: clamp(150px, 24vh, 240px);
-      height: clamp(120px, 19vh, 190px);
+      width: clamp(175px, 26vh, 250px);
+      height: clamp(118px, 17.5vh, 168px);
       cursor: pointer;
-      filter: drop-shadow(0 7px 10px rgba(67, 40, 24, 0.15));
-      animation: gentleBounce 2.7s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(90, 56, 37, 0.14));
+      animation: gentleBounce 2.8s ease-in-out infinite;
     }
     @keyframes gentleBounce {
-      0%, 100% { transform: translateY(0) rotate(-1deg); }
-      50% { transform: translateY(-6px) rotate(1deg); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
     #home-mascot-canvas.excited {
       animation: happyHop 0.45s cubic-bezier(0.22, 1.5, 0.36, 1);
     }
     @keyframes happyHop {
       0% { transform: scale(1) translateY(0); }
-      45% { transform: scale(1.12) translateY(-14px); }
+      45% { transform: scale(1.08) translateY(-10px); }
       100% { transform: scale(1) translateY(0); }
     }
 
     .easter-badge {
-      margin-top: -6px;
+      margin-top: -2px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 3px 14px;
       border-radius: 999px;
-      border: 2.5px solid var(--ink);
-      background: #fffdf7;
-      font-size: clamp(12px, 1.45vw, 16px);
-      font-weight: 900;
-      color: var(--ink);
-      box-shadow: 0 3px 0 rgba(67, 40, 24, 0.14);
+      border: 2px solid #d4ae6a;
+      background: #fff8e2;
+      font-size: clamp(12px, 1.25vw, 15px);
+      font-weight: 700;
+      color: #6c461c;
+      box-shadow: 0 2px 0 rgba(164, 118, 46, 0.16);
       transition: background 0.25s ease, transform 0.25s ease;
     }
     .easter-badge.master {
       background: linear-gradient(90deg, #ffe3f1, #fff3bf, #d3f9d8, #d0ebff);
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
-    /* 4 Level Cards */
+    /* 4 Clean Pastel Storybook Level Cards */
     .level-grid {
       position: relative;
       z-index: 3;
       width: min(1140px, 96vw);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(10px, 1.6vw, 20px);
-      padding: 2px 4px;
+      gap: clamp(12px, 1.6vw, 20px);
+      padding: 2px 2px;
       flex-shrink: 0;
     }
 
@@ -288,128 +339,115 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: clamp(8px, 1.4vh, 16px) 10px clamp(10px, 1.5vh, 15px);
-      border-radius: 26px;
-      border: 4px solid var(--ink);
+      padding: clamp(10px, 1.6vh, 18px) 12px clamp(10px, 1.6vh, 16px);
+      border-radius: 24px;
+      border: 3px solid #d5b89e;
       background: #fffdf9;
-      box-shadow: 0 7px 0 var(--ink);
+      box-shadow: 0 6px 0 rgba(105, 68, 36, 0.14), 0 10px 20px rgba(105, 68, 36, 0.06);
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
       text-align: center;
       font-family: inherit;
       color: var(--ink);
     }
     .level-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 11px 0 var(--ink);
+      box-shadow: 0 10px 0 rgba(105, 68, 36, 0.16), 0 14px 24px rgba(105, 68, 36, 0.1);
     }
     .level-card:active {
-      transform: translateY(4px);
-      box-shadow: 0 3px 0 var(--ink);
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 rgba(105, 68, 36, 0.16);
     }
 
-    .level-card.lv1 { background: linear-gradient(180deg, #fff6e8 0%, #ffe0e8 100%); }
-    .level-card.lv2 { background: linear-gradient(180deg, #e2fbf0 0%, #eed8c5 100%); }
-    .level-card.lv3 { background: linear-gradient(180deg, #fffbd1 0%, #e4f5c7 100%); }
-    .level-card.lv4 { background: linear-gradient(180deg, #ffe3f1 0%, #e4f7ff 52%, #fff3c4 100%); }
+    .level-card.lv1 { background: linear-gradient(180deg, #fff5f7 0%, #ffe6ec 100%); border-color: #eab3c0; }
+    .level-card.lv2 { background: linear-gradient(180deg, #effcf6 0%, #ddf5ea 100%); border-color: #a6d8c3; }
+    .level-card.lv3 { background: linear-gradient(180deg, #fffbe8 0%, #f9f0ca 100%); border-color: #e4cf86; }
+    .level-card.lv4 { background: linear-gradient(135deg, #f8ecff 0%, #ebf7ff 52%, #fff6da 100%); border-color: #cbb5e8; }
 
     .lv-badge {
-      font-size: clamp(13px, 1.35vw, 17px);
-      font-weight: 900;
-      background: #fff;
-      border: 2.8px solid var(--ink);
-      border-radius: 999px;
-      padding: 2px 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: clamp(16px, 1.65vw, 22px);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.2px;
     }
+    .lv1 .lv-badge { color: #8c3d52; }
+    .lv2 .lv-badge { color: #2f6c58; }
+    .lv3 .lv-badge { color: #7a5c18; }
+    .lv4 .lv-badge { color: #634494; }
 
     .lv-cone-svg {
-      width: clamp(64px, 10vh, 106px);
-      height: clamp(76px, 11.8vh, 122px);
-      margin: 4px 0 0;
-      filter: drop-shadow(0 4px 3px rgba(67, 40, 24, 0.12));
+      width: clamp(66px, 10.5vh, 104px);
+      height: clamp(78px, 12vh, 118px);
+      margin: 2px 0;
+      filter: drop-shadow(0 4px 5px rgba(90, 56, 37, 0.12));
     }
 
     .lv-rule {
-      font-size: clamp(24px, 3.1vw, 38px);
-      font-weight: 900;
-      line-height: 1.05;
-      margin: 2px 0;
+      display: inline-block;
+      font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 4px 20px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+      margin: 2px 0 4px;
     }
-    .lv1 .lv-rule { color: #d6336c; }
-    .lv2 .lv-rule { color: #8c4a1c; }
-    .lv3 .lv-rule { color: #3b7a0a; }
-    .lv4 .lv-rule { color: #7950f2; }
+    .lv1 .lv-rule { background: #ffd2dd; border-color: #e593a8; color: #8c2747; }
+    .lv2 .lv-rule { background: #c5eedc; border-color: #7cc5a6; color: #1f5e47; }
+    .lv3 .lv-rule { background: #fae79c; border-color: #d8b54c; color: #6b4e09; }
+    .lv4 .lv-rule { background: #e8dcff; border-color: #b499e2; color: #54338c; }
 
     .lv-examples {
-      font-size: clamp(12px, 1.35vw, 17px);
-      font-weight: 800;
-      color: #5c4033;
-      background: rgba(255, 255, 255, 0.84);
-      border-radius: 10px;
-      padding: 3px 9px;
+      font-size: clamp(13px, 1.35vw, 16px);
+      font-weight: 700;
+      color: #6b4c39;
       margin-top: 2px;
       white-space: nowrap;
     }
 
     .lv-play-pill {
-      margin-top: 7px;
-      width: 88%;
-      padding: 6px 0;
-      border-radius: 999px;
-      border: 3px solid var(--ink);
-      font-size: clamp(15px, 1.7vw, 20px);
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 2px 0 var(--ink);
-      box-shadow: 0 3px 0 var(--ink);
+      display: none;
     }
-    .lv1 .lv-play-pill { background: #ff85a2; }
-    .lv2 .lv-play-pill { background: #4cc9a6; }
-    .lv3 .lv-play-pill { background: #82c91e; }
-    .lv4 .lv-play-pill { background: #845ef7; }
 
-    /* Lesson star record directly below PLAY */
+    /* Warm stars cleanly integrated at bottom of each level card */
     .lv-stars {
-      margin-top: 7px;
+      margin-top: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 3px 12px;
+      padding: 2px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 2.5px solid rgba(67, 40, 24, 0.24);
-      font-size: clamp(17px, 2vw, 24px);
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(196, 155, 118, 0.45);
+      font-size: clamp(17px, 1.9vw, 22px);
       line-height: 1;
       letter-spacing: 2px;
       transition: background 0.25s ease, border-color 0.25s ease;
     }
     .lv-stars.cleared {
       background: #fff3bf;
-      border-color: #f08c00;
-      box-shadow: 0 2px 0 rgba(240, 140, 0, 0.3);
+      border-color: #e6a622;
     }
     .lv-stars .st-empty {
-      opacity: 0.3;
-      filter: grayscale(1);
+      opacity: 0.28;
+      filter: grayscale(0.8);
     }
 
     .home-footer {
       position: relative;
       z-index: 3;
-      font-size: clamp(12px, 1.4vw, 16px);
-      font-weight: 800;
-      color: #72503e;
-      background: rgba(255, 255, 255, 0.78);
-      padding: 4px 16px;
+      font-size: clamp(12px, 1.3vw, 15px);
+      font-weight: 700;
+      color: #7a5844;
+      background: rgba(255, 253, 248, 0.84);
+      padding: 4px 18px;
       border-radius: 999px;
-      border: 2px solid rgba(67, 40, 24, 0.2);
+      border: 2px solid rgba(196, 155, 118, 0.4);
       flex-shrink: 0;
     }
 
-    /* ==================== GAMEPLAY SCREEN ==================== */
+    /* ==================== GAMEPLAY SCREEN (Dedicated Cream HUD Above Awning & Nozzles!) ==================== */
     #game-screen {
       z-index: 6;
       padding: 0;
@@ -426,14 +464,19 @@
 
     #hud {
       position: absolute;
-      top: 12px;
-      left: 14px;
-      right: 14px;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 62px;
+      padding: 0 18px;
+      background: linear-gradient(180deg, #fffcf6 0%, #fcf3e4 100%);
+      border-bottom: 2.5px solid #e3c8a4;
+      box-shadow: 0 3px 10px rgba(90, 56, 37, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      pointer-events: none;
+      pointer-events: auto;
       z-index: 12;
     }
 
@@ -448,53 +491,60 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      height: clamp(48px, 6.8vh, 64px);
-      padding: 0 clamp(14px, 1.8vw, 22px);
+      gap: 7px;
+      height: 42px;
+      padding: 0 16px;
       border-radius: 999px;
-      border: 3.5px solid var(--ink);
-      background: rgba(255, 253, 248, 0.95);
-      box-shadow: 0 5px 0 var(--ink);
-      font-weight: 900;
+      border: 2.5px solid #caa27d;
+      background: #fffdf9;
+      box-shadow: 0 3px 0 rgba(90, 56, 37, 0.14);
+      font-weight: 700;
       color: var(--ink);
     }
 
     .hud-home-btn {
       cursor: pointer;
       font-family: inherit;
-      font-size: clamp(18px, 2.1vw, 24px);
-      background: #ffe066;
+      font-size: clamp(16px, 1.7vw, 19px);
+      background: #e3f2fd;
+      border-color: #9bc4e2;
+      color: #2f5573;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
     .hud-home-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(90, 56, 37, 0.14);
     }
 
     .hud-icon-btn {
       cursor: pointer;
-      width: clamp(48px, 6.8vh, 64px);
+      width: 42px;
       padding: 0;
-      font-size: clamp(20px, 2.4vw, 27px);
-      background: rgba(255, 253, 248, 0.95);
+      font-size: 19px;
+      background: #e3f2fd;
+      border-color: #9bc4e2;
       transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
     }
-    .hud-icon-btn.paused-active { background: #74c0fc; }
+    .hud-icon-btn.paused-active { background: #ffe599; border-color: #d6a536; }
     .hud-icon-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--ink);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(90, 56, 37, 0.14);
     }
 
     .hud-rule-tag {
-      font-size: clamp(18px, 2.1vw, 25px);
-      background: #fff;
+      font-size: clamp(16px, 1.75vw, 20px);
+      background: #efe8ff;
+      border-color: #bda8e3;
+      color: #4f357d;
       pointer-events: none;
     }
 
     .hud-timer {
-      font-size: clamp(26px, 3.6vw, 42px);
-      min-width: clamp(106px, 13vw, 152px);
-      background: #ffffff;
+      font-size: clamp(22px, 2.5vw, 28px);
+      min-width: 102px;
+      background: #fff3b8;
+      border-color: #deb145;
+      color: #6b450e;
       font-variant-numeric: tabular-nums;
       pointer-events: none;
       transition: background 0.2s ease, color 0.2s ease;
@@ -1002,40 +1052,45 @@
     <section id="home-screen" class="screen active">
       <div class="awning"></div>
 
-      <!-- Dedicated Top Toolbar Row (zero overlap!) -->
+      <!-- Balanced Top Toolbar: Left Verb Rules + Right Controls -->
       <div class="top-tools">
-        <button id="btn-time" class="pill-btn time-30" type="button" title="Switch time limit (20s or 30s)">⏱️ 30s</button>
-        <button id="btn-speed" class="pill-btn speed-slow" type="button" title="Switch falling speed">🐢 Slow</button>
-        <button id="btn-hints" class="pill-btn hint-btn" type="button">💡 Hints</button>
-        <button id="btn-voice" class="pill-btn" type="button" title="Google female voice">🗣️ Voice: UK</button>
-        <button id="btn-sound" class="pill-btn" type="button" title="Toggle sound effects">🔊 Sound: ON</button>
+        <button id="btn-hints" class="pill-btn hint-btn" type="button">📖 Verb Rules</button>
+        <div class="top-tools-right">
+          <button id="btn-time" class="pill-btn time-30" type="button" title="Switch time limit (20s or 30s)">⏱️ 30s</button>
+          <button id="btn-speed" class="pill-btn speed-slow" type="button" title="Switch falling speed">🐢 Slow</button>
+          <button id="btn-voice" class="pill-btn voice-pill" type="button" title="Google female voice">🗣️ UK</button>
+          <button id="btn-sound" class="pill-btn sound-pill" type="button" title="Toggle sound effects">🔊</button>
+        </div>
       </div>
 
-      <!-- Title + Subtitle -->
-      <div class="hero-wrap">
-        <h1 class="game-title">Hedgie's Ice Cream Catch!</h1>
-        <div class="game-subtitle">🍦 Catch the right verbs! Dodge the wrong ones!</div>
+      <!-- Compact Horizontal Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-wrap">
+          <div class="wood-sign">
+            <h1 class="game-title">Hedgie's Ice Cream Catch!</h1>
+          </div>
+          <div class="game-subtitle">🍓 Catch the right verb scoops! Dodge the wrong ones!</div>
+        </div>
+
+        <!-- Earless Hedgie Mascot Pushing Mini Ice-Cream Cart -->
+        <div class="mascot-stage">
+          <canvas id="home-mascot-canvas" width="420" height="280" aria-label="Hedgie the hedgehog mascot"></canvas>
+          <div id="easter-badge" class="easter-badge">⭐ 0 / 4 Cones</div>
+        </div>
       </div>
 
-      <!-- Centered Hedgie Mascot with Growing Easter-Egg Cone (0 -> 4 Scoops!) -->
-      <div class="mascot-stage">
-        <canvas id="home-mascot-canvas" width="360" height="285" aria-label="Hedgie the hedgehog mascot"></canvas>
-        <div id="easter-badge" class="easter-badge">🍦 Get ⭐⭐⭐ on each level to fill Hedgie's cone! (0 / 4)</div>
-      </div>
-
-      <!-- 4 Level Cards with Lesson Star Records under PLAY -->
+      <!-- 4 Clean Pastel Storybook Level Cards -->
       <div class="level-grid">
         <!-- Level 1: +s -->
         <button class="level-card lv1" data-level="1" type="button">
           <span class="lv-badge">Level 1</span>
           <svg class="lv-cone-svg" viewBox="0 0 120 146" aria-hidden="true">
-            <path d="M26 78 L94 78 L80 134 Q60 142 40 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M36 84 L68 136 M56 80 L84 124 M84 84 L52 136 M64 80 L36 124" stroke="#c97f32" stroke-width="2.3" opacity="0.65"/>
-            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="#ffb8c2" stroke="#c96b76" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M28 78 L92 78 L78 134 Q60 142 42 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M38 84 L68 136 M56 80 L82 124 M82 84 L52 136 M64 80 L38 124" stroke="#c97f32" stroke-width="2.2" opacity="0.6"/>
+            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="#ffb8c2" stroke="#c96b76" stroke-width="3.6" stroke-linejoin="round"/>
             <ellipse cx="42" cy="54" rx="5" ry="12" transform="rotate(-18 42 54)" fill="#ffffff" opacity="0.65"/>
-            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="#fff4d6" stroke="#c79d63" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="#fff4d6" stroke="#c79d63" stroke-width="3.6" stroke-linejoin="round"/>
             <ellipse cx="47" cy="29" rx="4" ry="9" transform="rotate(-18 47 29)" fill="#ffffff" opacity="0.8"/>
-            <text x="60" y="118" text-anchor="middle" font-size="27" font-weight="900" fill="#fff" stroke="#432818" stroke-width="5" paint-order="stroke">+s</text>
           </svg>
           <div class="lv-rule">+s</div>
           <div class="lv-examples">puts · helps · plays</div>
@@ -1047,13 +1102,12 @@
         <button class="level-card lv2" data-level="2" type="button">
           <span class="lv-badge">Level 2</span>
           <svg class="lv-cone-svg" viewBox="0 0 120 146" aria-hidden="true">
-            <path d="M26 78 L94 78 L80 134 Q60 142 40 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M36 84 L68 136 M56 80 L84 124 M84 84 L52 136 M64 80 L36 124" stroke="#c97f32" stroke-width="2.3" opacity="0.65"/>
-            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="#dfb595" stroke="#9c6a4a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M28 78 L92 78 L78 134 Q60 142 42 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M38 84 L68 136 M56 80 L82 124 M82 84 L52 136 M64 80 L38 124" stroke="#c97f32" stroke-width="2.2" opacity="0.6"/>
+            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="#dfb595" stroke="#9c6a4a" stroke-width="3.6" stroke-linejoin="round"/>
             <ellipse cx="42" cy="54" rx="5" ry="12" transform="rotate(-18 42 54)" fill="#ffffff" opacity="0.5"/>
-            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="#b8f2da" stroke="#5ea88d" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="#b8f2da" stroke="#5ea88d" stroke-width="3.6" stroke-linejoin="round"/>
             <ellipse cx="47" cy="29" rx="4" ry="9" transform="rotate(-18 47 29)" fill="#ffffff" opacity="0.72"/>
-            <text x="60" y="118" text-anchor="middle" font-size="25" font-weight="900" fill="#fff" stroke="#432818" stroke-width="5" paint-order="stroke">+es</text>
           </svg>
           <div class="lv-rule">+es</div>
           <div class="lv-examples">teaches · washes</div>
@@ -1065,13 +1119,12 @@
         <button class="level-card lv3" data-level="3" type="button">
           <span class="lv-badge">Level 3</span>
           <svg class="lv-cone-svg" viewBox="0 0 120 146" aria-hidden="true">
-            <path d="M26 78 L94 78 L80 134 Q60 142 40 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M36 84 L68 136 M56 80 L84 124 M84 84 L52 136 M64 80 L36 124" stroke="#c97f32" stroke-width="2.3" opacity="0.65"/>
-            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="#c9e99b" stroke="#759c44" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M28 78 L92 78 L78 134 Q60 142 42 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M38 84 L68 136 M56 80 L82 124 M82 84 L52 136 M64 80 L38 124" stroke="#c97f32" stroke-width="2.2" opacity="0.6"/>
+            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="#c9e99b" stroke="#759c44" stroke-width="3.6" stroke-linejoin="round"/>
             <ellipse cx="42" cy="54" rx="5" ry="12" transform="rotate(-18 42 54)" fill="#ffffff" opacity="0.55"/>
-            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="#fff099" stroke="#c7a23a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="#fff099" stroke="#c7a23a" stroke-width="3.6" stroke-linejoin="round"/>
             <ellipse cx="47" cy="29" rx="4" ry="9" transform="rotate(-18 47 29)" fill="#ffffff" opacity="0.75"/>
-            <text x="60" y="118" text-anchor="middle" font-size="24" font-weight="900" fill="#fff" stroke="#432818" stroke-width="5" paint-order="stroke">+ies</text>
           </svg>
           <div class="lv-rule">+ies</div>
           <div class="lv-examples">studies · flies · cries</div>
@@ -1095,13 +1148,12 @@
                 <stop offset="100%" stop-color="#ffc9de"/>
               </linearGradient>
             </defs>
-            <path d="M26 78 L94 78 L80 134 Q60 142 40 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M36 84 L68 136 M56 80 L84 124 M84 84 L52 136 M64 80 L36 124" stroke="#c97f32" stroke-width="2.3" opacity="0.65"/>
-            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="url(#rb1)" stroke="#9e72a8" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="url(#rb2)" stroke="#8e74b8" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="60" cy="11" r="7.5" fill="#ff4d6d" stroke="#8a2236" stroke-width="2.8"/>
-            <path d="M62 4 Q68 -2 74 2" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/>
-            <text x="60" y="118" text-anchor="middle" font-size="23" font-weight="900" fill="#fff" stroke="#432818" stroke-width="5" paint-order="stroke">MIX!</text>
+            <path d="M28 78 L92 78 L78 134 Q60 142 42 134 Z" fill="#e8a75c" stroke="#9e6224" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M38 84 L68 136 M56 80 L82 124 M82 84 L52 136 M64 80 L38 124" stroke="#c97f32" stroke-width="2.2" opacity="0.6"/>
+            <path d="M24 72 C15 76 12 88 22 90 C30 92 33 84 40 87 C46 90 50 96 58 95 C66 94 68 85 75 86 C82 87 86 94 94 91 C104 88 104 76 96 72 C100 50 86 34 60 34 C34 34 20 50 24 72 Z" fill="url(#rb1)" stroke="#9e72a8" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M34 45 C27 48 26 57 34 59 C40 60 44 55 50 58 C56 61 62 63 68 58 C74 54 78 60 85 58 C92 56 92 47 85 45 C87 24 76 12 60 12 C44 12 33 24 34 45 Z" fill="url(#rb2)" stroke="#8e74b8" stroke-width="3.6" stroke-linejoin="round"/>
+            <circle cx="60" cy="11" r="7.5" fill="#ff4d6d" stroke="#8a2236" stroke-width="2.6"/>
+            <path d="M62 4 Q68 -2 74 2" fill="none" stroke="#2b8a3e" stroke-width="2.8" stroke-linecap="round"/>
           </svg>
           <div class="lv-rule">Mix!</div>
           <div class="lv-examples">+s · +es · +ies</div>
@@ -1693,6 +1745,117 @@
      *   so even a towering 4-scoop Easter-Egg stack NEVER covers Hedgie's cute face!
      * - sideCone: false -> holds cone front-center for in-game catching!
      */
+    function drawMiniCart(ctx, cx, baseY, walkPhase, stackedScoops, cherryOnTop) {
+      const outline = "#6b432b";
+      ctx.save();
+      ctx.translate(cx, baseY);
+
+      // Push handle extending right toward Hedgie's paws
+      ctx.strokeStyle = "#9c6840";
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(24, -22);
+      ctx.lineTo(44, -29);
+      ctx.stroke();
+
+      // Cart wooden box body
+      const boxGrad = ctx.createLinearGradient(0, -34, 0, 2);
+      boxGrad.addColorStop(0, "#f5d7ae");
+      boxGrad.addColorStop(1, "#dfae78");
+      ctx.fillStyle = boxGrad;
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.roundRect(-34, -32, 68, 34, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Horizontal wood slats on cart
+      ctx.strokeStyle = "rgba(138, 86, 46, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-31, -20); ctx.lineTo(31, -20);
+      ctx.moveTo(-31, -9);  ctx.lineTo(31, -9);
+      ctx.stroke();
+
+      // Cart top counter lip
+      ctx.fillStyle = "#fce7c8";
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-38, -38, 76, 10, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cute mini bunting triangles on front of cart
+      const flagCols = ["#ffb8c6", "#fff0a3", "#b8f0d8"];
+      for (let i = 0; i < 3; i++) {
+        const fx = -21 + i * 21;
+        ctx.fillStyle = flagCols[i];
+        ctx.beginPath();
+        ctx.moveTo(fx - 8, -28);
+        ctx.lineTo(fx + 8, -28);
+        ctx.lineTo(fx, -17);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = outline;
+        ctx.stroke();
+      }
+
+      // Small front caster wheel (left) & big spoked wheel (right)
+      const wheelRot = walkPhase * 0.7;
+      [[-20, 6, 9], [18, 4, 14]].forEach(([wx, wy, wr]) => {
+        ctx.save();
+        ctx.translate(wx, wy);
+        ctx.rotate(wheelRot);
+        ctx.beginPath();
+        ctx.arc(0, 0, wr, 0, Math.PI * 2);
+        ctx.fillStyle = "#c98b52";
+        ctx.fill();
+        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = outline;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, wr * 0.58, 0, Math.PI * 2);
+        ctx.fillStyle = "#fae4c2";
+        ctx.fill();
+        ctx.strokeStyle = "#9c6840";
+        ctx.lineWidth = 1.8;
+        for (let s = 0; s < 4; s++) {
+          const a = (s * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * -wr * 0.58, Math.sin(a) * -wr * 0.58);
+          ctx.lineTo(Math.cos(a) * wr * 0.58, Math.sin(a) * wr * 0.58);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // Waffle cone standing proudly on top of the cart!
+      const coneTopY = -80;
+      const coneW = 48;
+      const coneH = 44;
+      drawWaffleCone(ctx, 0, coneTopY, coneW, coneH);
+
+      const maxDraw = Math.min(stackedScoops.length, 5);
+      let topScoopY = coneTopY;
+      for (let i = 0; i < maxDraw; i++) {
+        const s = stackedScoops[i];
+        const scY = coneTopY - 12 - i * 21;
+        const scRx = Math.max(20, 27 - i * 1.2);
+        const scRy = Math.max(15, 20 - i * 0.8);
+        drawCuteScoopShape(ctx, 0, scY, scRx, scRy, s.flavor, s.isGold, 3.0);
+        topScoopY = scY - scRy;
+      }
+      if (cherryOnTop && maxDraw > 0) {
+        drawCherry(ctx, 0, topScoopY - 5, 7.5);
+      }
+
+      ctx.restore();
+    }
+
     function drawHedgie(ctx, x, y, scale, opts = {}) {
       const {
         mood = "happy",
@@ -1701,168 +1864,131 @@
         rainbow = false,
         stackedScoops = [],
         sideCone = false,
+        cartMode = false,
         cherryOnTop = false
       } = opts;
 
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(scale, scale);
-      ctx.rotate(tilt);
 
-      const outline = "#432818";
+      const outline = "#5a3825";
+      const hx = cartMode ? 76 : 0; // When pushing cart, cart cone stays centered at x=0 and Hedgie stands happily at +76!
 
       // Soft ground shadow
       ctx.beginPath();
-      ctx.ellipse(sideCone ? 12 : 0, 62, sideCone ? 68 : 54, 12, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(67, 40, 24, 0.16)";
+      if (cartMode) {
+        ctx.ellipse(36, 62, 102, 13, 0, 0, Math.PI * 2);
+      } else {
+        ctx.ellipse(sideCone ? 12 : 0, 62, sideCone ? 68 : 54, 12, 0, 0, Math.PI * 2);
+      }
+      ctx.fillStyle = "rgba(90, 56, 37, 0.15)";
       ctx.fill();
 
       // Rainbow celebration aura
       if (rainbow) {
-        const aura = ctx.createRadialGradient(sideCone ? 12 : 0, 0, 24, sideCone ? 12 : 0, 0, 104);
+        const auraX = cartMode ? 38 : (sideCone ? 12 : 0);
+        const aura = ctx.createRadialGradient(auraX, 0, 24, auraX, 0, 114);
         aura.addColorStop(0, "rgba(255, 240, 120, 0.72)");
-        aura.addColorStop(0.55, "rgba(255, 135, 185, 0.36)");
+        aura.addColorStop(0.55, "rgba(255, 135, 185, 0.34)");
         aura.addColorStop(1, "rgba(130, 230, 255, 0)");
         ctx.beginPath();
-        ctx.arc(sideCone ? 12 : 0, 0, 104, 0, Math.PI * 2);
+        ctx.arc(auraX, 0, 114, 0, Math.PI * 2);
         ctx.fillStyle = aura;
         ctx.fill();
       }
 
-      // 1. Spiky brown hedgehog coat
+      // Draw Mini Wooden Ice-Cream Cart at x = 0 (centered on playerX for exact catching!)
+      if (cartMode) {
+        drawMiniCart(ctx, 0, 44, walkPhase, stackedScoops, cherryOnTop);
+      }
+
+      // Draw Earless Hedgie Mascot (faithful to Miss Tse's original earless hedgehog!)
+      ctx.save();
+      ctx.translate(hx, 0);
+      ctx.rotate(tilt);
+
+      // 1. Fluffy spiky warm-brown hedgehog coat (NO ears!)
       ctx.save();
       ctx.beginPath();
-      const spikes = 17;
+      const spikes = 19;
       for (let i = 0; i <= spikes * 2; i++) {
         const t = i / (spikes * 2);
-        const ang = Math.PI * 0.88 + t * Math.PI * 1.24;
+        const ang = Math.PI * 0.86 + t * Math.PI * 1.28;
         const isTip = i % 2 === 1;
-        const rX = isTip ? 69 : 55;
-        const rY = isTip ? 66 : 52;
+        const rX = isTip ? 67 : 54;
+        const rY = isTip ? 65 : 52;
         const px = Math.cos(ang) * rX;
         const py = Math.sin(ang) * rY + 2;
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       }
-      ctx.quadraticCurveTo(0, 62, Math.cos(Math.PI * 0.88) * 55, Math.sin(Math.PI * 0.88) * 52 + 2);
+      ctx.quadraticCurveTo(0, 62, Math.cos(Math.PI * 0.86) * 54, Math.sin(Math.PI * 0.86) * 52 + 2);
       ctx.closePath();
 
-      const quillGrad = ctx.createRadialGradient(0, -10, 20, 0, 6, 74);
-      quillGrad.addColorStop(0, "#b0794d");
-      quillGrad.addColorStop(0.65, "#8d5832");
-      quillGrad.addColorStop(1, "#6f4122");
+      const quillGrad = ctx.createRadialGradient(0, -10, 18, 0, 6, 74);
+      quillGrad.addColorStop(0, "#b88257");
+      quillGrad.addColorStop(0.65, "#945f39");
+      quillGrad.addColorStop(1, "#744525");
       ctx.fillStyle = quillGrad;
       ctx.fill();
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 3.8;
       ctx.lineJoin = "round";
       ctx.strokeStyle = outline;
       ctx.stroke();
-
-      ctx.strokeStyle = "rgba(67, 40, 24, 0.32)";
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      [-46, -34, 34, 46].forEach((qx, idx) => {
-        const qy = idx % 2 === 0 ? 12 : -18;
-        ctx.beginPath();
-        ctx.moveTo(qx, qy);
-        ctx.lineTo(qx + (qx < 0 ? -7 : 7), qy - 5);
-        ctx.stroke();
-      });
       ctx.restore();
 
-      // 2. Little feet
+      // 2. Cute little rounded feet
       const lFootY = 55 + Math.sin(walkPhase) * 3.5;
       const rFootY = 55 - Math.sin(walkPhase) * 3.5;
-      [[-20, lFootY], [20, rFootY]].forEach(([fx, fy]) => {
+      [[-19, lFootY], [19, rFootY]].forEach(([fx, fy]) => {
         ctx.beginPath();
         ctx.ellipse(fx, fy, 11, 8, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#f2c6a0";
+        ctx.fillStyle = "#f4cca8";
         ctx.fill();
-        ctx.lineWidth = 3.5;
+        ctx.lineWidth = 3.4;
         ctx.strokeStyle = outline;
         ctx.stroke();
       });
 
-      // 3. Round ears with pink centers
-      [[-36, -24, -0.35], [36, -24, 0.35]].forEach(([ex, ey, erot]) => {
-        ctx.save();
-        ctx.translate(ex, ey);
-        ctx.rotate(erot);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 12, 13, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#fce6cf";
-        ctx.fill();
-        ctx.lineWidth = 3.5;
-        ctx.strokeStyle = outline;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(0, 1, 7, 8, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#f9a8b8";
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // 4. Warm cream pear-shaped face & tummy
+      // 3. Warm cream-peach chubby pear-shaped face & tummy (earless!)
       ctx.beginPath();
       ctx.moveTo(0, -40);
-      ctx.bezierCurveTo(38, -40, 48, -6, 46, 22);
+      ctx.bezierCurveTo(39, -40, 48, -6, 46, 22);
       ctx.bezierCurveTo(44, 50, 26, 58, 0, 58);
       ctx.bezierCurveTo(-26, 58, -44, 50, -46, 22);
-      ctx.bezierCurveTo(-48, -6, -38, -40, 0, -40);
+      ctx.bezierCurveTo(-48, -6, -39, -40, 0, -40);
       ctx.closePath();
 
       const bodyGrad = ctx.createRadialGradient(-8, -14, 10, 0, 12, 62);
-      bodyGrad.addColorStop(0, "#fff8ec");
-      bodyGrad.addColorStop(0.75, "#fcead2");
+      bodyGrad.addColorStop(0, "#fff9ef");
+      bodyGrad.addColorStop(0.75, "#fcebd4");
       bodyGrad.addColorStop(1, "#f2d3b1");
       ctx.fillStyle = bodyGrad;
       ctx.fill();
-      ctx.lineWidth = 3.8;
+      ctx.lineWidth = 3.6;
       ctx.strokeStyle = outline;
       ctx.stroke();
 
-      // Forehead fuzzy brown tuft
-      ctx.beginPath();
-      ctx.moveTo(-22, -35);
-      ctx.lineTo(-14, -27);
-      ctx.lineTo(-7, -36);
-      ctx.lineTo(0, -26);
-      ctx.lineTo(8, -36);
-      ctx.lineTo(15, -27);
-      ctx.lineTo(22, -35);
-      ctx.quadraticCurveTo(0, -47, -22, -35);
-      ctx.closePath();
-      ctx.fillStyle = "#9b643b";
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = outline;
-      ctx.stroke();
-
-      // 5. Signature Rainbow Party Hat
+      // 4. Signature Rainbow Party Hat
       ctx.save();
-      ctx.translate(sideCone ? -22 : 22, -36);
-      ctx.rotate((sideCone ? -0.30 : 0.32) + Math.sin(walkPhase * 0.5) * 0.05);
+      ctx.translate(cartMode ? 12 : (sideCone ? -18 : 18), -40);
+      ctx.rotate((cartMode ? 0.16 : (sideCone ? -0.25 : 0.25)) + Math.sin(walkPhase * 0.5) * 0.04);
       ctx.beginPath();
-      ctx.moveTo(-18, 4);
-      ctx.lineTo(0, -44);
-      ctx.lineTo(18, 4);
-      ctx.quadraticCurveTo(0, 10, -18, 4);
+      ctx.moveTo(-17, 4);
+      ctx.lineTo(0, -42);
+      ctx.lineTo(17, 4);
+      ctx.quadraticCurveTo(0, 10, -17, 4);
       ctx.closePath();
       ctx.save();
       ctx.clip();
       const stripes = ["#b197fc", "#ffe066", "#74c0fc", "#8ce99a", "#ff8fab", "#ffd43b"];
       stripes.forEach((col, i) => {
         ctx.fillStyle = col;
-        ctx.fillRect(-24, -46 + i * 9.5, 48, 9.5);
-      });
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      [[-4, -28], [5, -18], [-7, -9], [7, -4]].forEach(([dx, dy]) => {
-        ctx.beginPath();
-        ctx.arc(dx, dy, 2.3, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(-24, -44 + i * 9, 48, 9);
       });
       ctx.restore();
-      ctx.lineWidth = 3.4;
+      ctx.lineWidth = 3.2;
       ctx.lineJoin = "round";
       ctx.strokeStyle = outline;
       ctx.stroke();
@@ -1871,28 +1997,28 @@
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2;
         ctx.beginPath();
-        ctx.arc(Math.cos(a) * 5.2, -46 + Math.sin(a) * 5.2, 4.2, 0, Math.PI * 2);
+        ctx.arc(Math.cos(a) * 4.8, -44 + Math.sin(a) * 4.8, 4, 0, Math.PI * 2);
         ctx.fillStyle = pomCols[i];
         ctx.fill();
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.strokeStyle = outline;
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.arc(0, -46, 3.6, 0, Math.PI * 2);
+      ctx.arc(0, -44, 3.4, 0, Math.PI * 2);
       ctx.fillStyle = "#fff";
       ctx.fill();
       ctx.restore();
 
-      // 6. Rosy Cheeks
+      // 5. Soft Rosy Pink Cheeks
       [[-27, -2], [27, -2]].forEach(([cx, cy]) => {
         ctx.beginPath();
-        ctx.ellipse(cx, cy, 8.5, 5.2, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(249, 146, 158, 0.72)";
+        ctx.ellipse(cx, cy, 9, 5.5, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(247, 152, 168, 0.72)";
         ctx.fill();
       });
 
-      // 7. Eyes
+      // 6. Expressive Eyes
       ctx.strokeStyle = outline;
       ctx.fillStyle = outline;
       ctx.lineCap = "round";
@@ -1931,7 +2057,7 @@
         ctx.stroke();
       }
 
-      // 8. Button Nose
+      // 7. Cute Button Nose
       ctx.beginPath();
       ctx.ellipse(0, -6, 5.2, 3.8, 0, 0, Math.PI * 2);
       ctx.fillStyle = outline;
@@ -1941,7 +2067,7 @@
       ctx.fillStyle = "#fff";
       ctx.fill();
 
-      // 9. Mouth
+      // 8. Joyful Smile
       if (mood === "oops") {
         ctx.beginPath();
         ctx.arc(0, 9, 6.5, Math.PI * 1.15, Math.PI * 1.85);
@@ -1955,27 +2081,48 @@
         ctx.quadraticCurveTo(9, 15, 0, 15);
         ctx.quadraticCurveTo(-9, 15, -10, 1);
         ctx.closePath();
-        ctx.fillStyle = "#7a3232";
+        ctx.fillStyle = "#823838";
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = outline;
         ctx.stroke();
         ctx.beginPath();
         ctx.ellipse(0, 11.5, 5.5, 3.2, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#ff8fa3";
+        ctx.fillStyle = "#ff94a8";
         ctx.fill();
       }
 
-      // 10. Waffle Cone + Scoops!
-      if (sideCone) {
-        // Held proudly to Hedgie's right side so 0 -> 4 scoops NEVER block Hedgie's face!
+      // 9. Paws / Cone depending on mode
+      if (cartMode) {
+        // Left paw reaching forward to push the cart handle!
+        ctx.save();
+        ctx.translate(-36, 17);
+        ctx.rotate(-0.22);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 12.5, 8, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#fcebd4";
+        ctx.fill();
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = outline;
+        ctx.stroke();
+        ctx.restore();
+
+        // Cute right paw resting on tummy
+        ctx.save();
+        ctx.translate(22, 27);
+        ctx.rotate(0.35);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 11, 7.5, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#fcebd4";
+        ctx.fill();
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = outline;
+        ctx.stroke();
+        ctx.restore();
+      } else if (sideCone) {
         const coneCx = 66;
         const coneTopY = 12;
-        const coneW = 54;
-        const coneH = 48;
-
-        drawWaffleCone(ctx, coneCx, coneTopY, coneW, coneH);
-
+        drawWaffleCone(ctx, coneCx, coneTopY, 54, 48);
         const maxDraw = Math.min(stackedScoops.length, 4);
         let topScoopY = coneTopY;
         for (let i = 0; i < maxDraw; i++) {
@@ -1986,66 +2133,24 @@
           drawCuteScoopShape(ctx, coneCx, scY, scRx, scRy, s.flavor, s.isGold, 3.2);
           topScoopY = scY - scRy;
         }
-        if (cherryOnTop && maxDraw > 0) {
-          drawCherry(ctx, coneCx, topScoopY - 5, 7.5);
-        }
+        if (cherryOnTop && maxDraw > 0) drawCherry(ctx, coneCx, topScoopY - 5, 7.5);
 
-        // Little right paw reaching out to hold the side cone + cute left paw resting on tummy
-        ctx.save();
-        ctx.translate(42, 30);
-        ctx.rotate(0.18);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 13, 8.5, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#fcead2";
-        ctx.fill();
-        ctx.lineWidth = 3.4;
-        ctx.strokeStyle = outline;
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.translate(-28, 30);
-        ctx.rotate(-0.4);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 11.5, 8, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#fcead2";
-        ctx.fill();
-        ctx.lineWidth = 3.4;
-        ctx.strokeStyle = outline;
-        ctx.stroke();
-        ctx.restore();
-      } else {
-        // In-game: cone centered in front for accurate catching
-        const coneTopY = 20;
-        const coneW = 58;
-        const coneH = 44;
-
-        drawWaffleCone(ctx, 0, coneTopY, coneW, coneH);
-
-        const maxDraw = Math.min(stackedScoops.length, 5);
-        for (let i = 0; i < maxDraw; i++) {
-          const s = stackedScoops[i];
-          const scY = coneTopY - 12 - i * 20;
-          const scRx = Math.max(20, 29 - i * 1.4);
-          const scRy = Math.max(15, 21 - i * 0.9);
-          drawCuteScoopShape(ctx, 0, scY, scRx, scRy, s.flavor, s.isGold, 3.0);
-        }
-
-        [[-28, 36, -0.35], [28, 36, 0.35]].forEach(([px, py, rot]) => {
+        [[-28, 30, -0.4], [42, 30, 0.18]].forEach(([px, py, rot]) => {
           ctx.save();
           ctx.translate(px, py);
           ctx.rotate(rot);
           ctx.beginPath();
-          ctx.ellipse(0, 0, 12, 8.5, 0, 0, Math.PI * 2);
-          ctx.fillStyle = "#fcead2";
+          ctx.ellipse(0, 0, 12, 8, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#fcebd4";
           ctx.fill();
-          ctx.lineWidth = 3.4;
+          ctx.lineWidth = 3.2;
           ctx.strokeStyle = outline;
           ctx.stroke();
           ctx.restore();
         });
       }
 
+      ctx.restore();
       ctx.restore();
     }
 
@@ -2056,7 +2161,6 @@
     const easterBadge = document.getElementById("easter-badge");
 
     function renderHomeProgress() {
-      // 1. Update each level card's lesson stars below PLAY
       for (let lv = 1; lv <= 4; lv++) {
         const el = document.getElementById("stars-lv-" + lv);
         const st = lessonStars[lv];
@@ -2068,39 +2172,35 @@
         el.innerHTML = html;
       }
 
-      // 2. Draw centered Hedgie holding waffle cone with 0 -> 4 trophy scoops!
       const trophyCount = unlockedTrophies.length;
       const isMaster = trophyCount >= 4;
       const scoopList = unlockedTrophies.map(lv => ({ flavor: TROPHY_SCOOPS[lv], isGold: false }));
 
-      homeMascotCtx.clearRect(0, 0, 360, 285);
-      // Shift Hedgie slightly left of center so Hedgie + right-side tall cone look centered together!
-      drawHedgie(homeMascotCtx, 152, 180, 1.38, {
+      homeMascotCtx.clearRect(0, 0, 420, 280);
+      drawHedgie(homeMascotCtx, 152, 186, 1.32, {
         mood: isMaster ? "star" : "happy",
         rainbow: isMaster,
-        sideCone: true,
+        cartMode: true,
         stackedScoops: scoopList,
         cherryOnTop: isMaster
       });
 
-      // Sparkles around Hedgie when all 4 levels have 3 stars!
       if (isMaster) {
         homeMascotCtx.save();
         homeMascotCtx.font = "bold 28px sans-serif";
-        homeMascotCtx.fillText("✨", 36, 86);
-        homeMascotCtx.fillText("✨", 296, 78);
-        homeMascotCtx.fillText("👑", 122, 34);
+        homeMascotCtx.fillText("✨", 30, 82);
+        homeMascotCtx.fillText("✨", 342, 76);
+        homeMascotCtx.fillText("👑", 232, 36);
         homeMascotCtx.restore();
       }
 
-      // 3. Update Easter-Egg badge text
       easterBadge.classList.toggle("master", isMaster);
       if (trophyCount === 0) {
-        easterBadge.textContent = "🍦 Get ⭐⭐⭐ on each level to fill Hedgie's cone! (0 / 4)";
+        easterBadge.textContent = "⭐ 0 / 4 Cones";
       } else if (trophyCount < 4) {
-        easterBadge.textContent = `🍦 Hedgie's Cone: ${trophyCount} / 4 Scoops! Get ⭐⭐⭐ on all levels!`;
+        easterBadge.textContent = `⭐ ${trophyCount} / 4 Cones`;
       } else {
-        easterBadge.textContent = "👑 4 / 4 ICE CREAM MASTER! Hedgie's cone is full! ✨";
+        easterBadge.textContent = "👑 4 / 4 Ice Cream Master!";
       }
     }
 
@@ -2368,7 +2468,7 @@
       const baseRy = baseRx * 0.80;
 
       const { playerY } = getPlayerMetrics();
-      const spawnY = 92;
+      const spawnY = 136;
       const fallDist = Math.max(240, playerY - spawnY);
       const baseDuration = speedMode === "slow" ? 4.35 : 3.35;
       const hurryAt = roundDuration === 20 ? 7 : 10;
@@ -2455,7 +2555,9 @@
       hudScore.textContent = "🍦 " + state.score;
 
       heartsEl.forEach((h, idx) => {
-        h.classList.toggle("lost", idx >= state.lives);
+        const lost = idx >= state.lives;
+        h.classList.toggle("lost", lost);
+        h.textContent = lost ? "🤍" : "❤️";
       });
 
       const isPaused = state.mode === "paused";
@@ -2887,7 +2989,7 @@
        ============================================================ */
     function drawScoopEntity(s) {
       ctx.save();
-      const wobble = Math.sin(s.wobblePhase) * 0.035;
+      const wobble = Math.sin(s.wobblePhase) * 0.032;
       ctx.translate(s.x, s.y);
       ctx.rotate(wobble);
 
@@ -2895,7 +2997,7 @@
 
       if (s.isGold) {
         const glow = ctx.createRadialGradient(0, 0, rx * 0.4, 0, 0, rx * 1.48);
-        glow.addColorStop(0, "rgba(255, 220, 70, 0.75)");
+        glow.addColorStop(0, "rgba(255, 220, 70, 0.72)");
         glow.addColorStop(1, "rgba(255, 220, 70, 0)");
         ctx.beginPath();
         ctx.arc(0, 0, rx * 1.48, 0, Math.PI * 2);
@@ -2903,25 +3005,30 @@
         ctx.fill();
       }
 
-      drawCuteScoopShape(ctx, 0, 0, rx, ry, s.flavor, s.isGold, 4.4);
+      drawCuteScoopShape(ctx, 0, 0, rx, ry, s.flavor, s.isGold, 3.8);
 
       if (s.isGold) {
         drawCherry(ctx, 0, -ry - 7, 10.5);
       }
 
+      // Unified soft translucent cream oval behind text (high contrast without harsh sticker outline)
       const len = s.word.length;
-      let fontSize = Math.round(rx * (len >= 7 ? 0.44 : len >= 6 ? 0.49 : 0.56));
-      fontSize = clamp(fontSize, 24, 44);
-      ctx.font = `bold ${fontSize}px "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif`;
+      let fontSize = Math.round(rx * (len >= 7 ? 0.43 : len >= 6 ? 0.48 : 0.54));
+      fontSize = clamp(fontSize, 24, 42);
+      ctx.font = `700 ${fontSize}px "Fredoka", "Nunito", "Arial Rounded MT Bold", sans-serif`;
+      const textW = ctx.measureText(s.word).width;
+      const pillW = Math.min(rx * 1.56, textW + 24);
+      const pillH = fontSize * 1.24;
+
+      ctx.fillStyle = "rgba(255, 252, 245, 0.78)";
+      ctx.beginPath();
+      ctx.roundRect(-pillW / 2, -ry * 0.08 - pillH / 2, pillW, pillH, 999);
+      ctx.fill();
+
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 7.5;
-      ctx.strokeStyle = "#ffffff";
-      ctx.strokeText(s.word, 0, -ry * 0.08);
-      ctx.fillStyle = "#2a160c";
-      ctx.fillText(s.word, 0, -ry * 0.08);
+      ctx.fillStyle = "#3e2213";
+      ctx.fillText(s.word, 0, -ry * 0.08 + 1);
 
       ctx.restore();
     }
@@ -2933,15 +3040,15 @@
       ctx.globalAlpha = alpha;
 
       const fontSize = clamp(state.w * 0.032, 24, 38);
-      ctx.font = `bold ${fontSize}px "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif`;
+      ctx.font = `700 ${fontSize}px "Fredoka", "Nunito", "Arial Rounded MT Bold", sans-serif`;
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
 
       const segs = [
-        { text: m.badStem,  color: "#432818" },
+        { text: m.badStem,  color: "#5a3825" },
         { text: m.badEnd,   color: "#e03131", strike: true },
         { text: " ✗  ➔  ",  color: "#85624e" },
-        { text: m.goodStem, color: "#432818" },
+        { text: m.goodStem, color: "#5a3825" },
         { text: m.goodEnd,  color: "#2b8a3e", underline: true },
         { text: " ✓",       color: "#2b8a3e" }
       ];
@@ -2959,8 +3066,8 @@
       const by = pop.y;
 
       ctx.fillStyle = "#fffdf8";
-      ctx.strokeStyle = "#432818";
-      ctx.lineWidth = 4.2;
+      ctx.strokeStyle = "#8c5c3c";
+      ctx.lineWidth = 3.8;
       ctx.beginPath();
       ctx.roundRect(bx - totalW / 2 - padX, by - boxH / 2, totalW + padX * 2, boxH, 999);
       ctx.fill();
@@ -2992,59 +3099,204 @@
       ctx.restore();
     }
 
+    function drawParlorWindow(cx, cy, w, h) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = "rgba(255, 253, 248, 0.58)";
+      ctx.strokeStyle = "rgba(216, 178, 146, 0.72)";
+      ctx.lineWidth = 4;
+
+      // Arched window pane
+      ctx.beginPath();
+      ctx.moveTo(-w / 2, h / 2);
+      ctx.lineTo(-w / 2, -h / 2 + w / 2);
+      ctx.arc(0, -h / 2 + w / 2, w / 2, Math.PI, 0, false);
+      ctx.lineTo(w / 2, h / 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Mullions
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, -h / 2); ctx.lineTo(0, h / 2);
+      ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0);
+      ctx.moveTo(-w / 2, h * 0.24); ctx.lineTo(w / 2, h * 0.24);
+      ctx.stroke();
+
+      // Window sill
+      ctx.fillStyle = "rgba(246, 224, 198, 0.82)";
+      ctx.beginPath();
+      ctx.roundRect(-w / 2 - 10, h / 2 - 2, w + 20, 12, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
     function drawBackground() {
-      const bg = ctx.createLinearGradient(0, 0, 0, state.h);
+      const hudH = 62;
+      const bg = ctx.createLinearGradient(0, hudH, 0, state.h);
       if (state.rainbowTimer > 0) {
         bg.addColorStop(0, "#ffe4f2");
         bg.addColorStop(0.5, "#fff8d6");
         bg.addColorStop(1, "#dcf9ee");
       } else {
-        bg.addColorStop(0, "#dff4ff");
-        bg.addColorStop(0.65, "#fff6ec");
-        bg.addColorStop(1, "#ffe5d1");
+        bg.addColorStop(0, "#dff2ff");
+        bg.addColorStop(0.58, "#fff8ee");
+        bg.addColorStop(1, "#ffefd9");
       }
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, state.w, state.h);
 
-      const floorY = state.h - 38;
-      ctx.fillStyle = "#f9dcc4";
-      ctx.fillRect(0, floorY, state.w, 38);
-      ctx.strokeStyle = "#e3b593";
-      ctx.lineWidth = 4;
+      // Soft decorative clouds in the parlor sky
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+      const clouds = [
+        [state.w * 0.17, hudH + 115, 42],
+        [state.w * 0.78, hudH + 102, 48],
+        [state.w * 0.48, hudH + 148, 34]
+      ];
+      clouds.forEach(([cx, cy, r]) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.62, 0, Math.PI * 2);
+        ctx.arc(cx - r * 0.55, cy + 7, r * 0.46, 0, Math.PI * 2);
+        ctx.arc(cx + r * 0.55, cy + 7, r * 0.48, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      // Charming arched parlor windows on left & right edges
+      const floorY = state.h - 48;
+      const winH = Math.min(200, (floorY - hudH) * 0.44);
+      const winW = winH * 0.64;
+      drawParlorWindow(34, floorY - winH * 0.62, winW, winH);
+      drawParlorWindow(state.w - 34, floorY - winH * 0.62, winW, winH);
+
+      // Warm honey-wood counter floor with subtle plank lines
+      const floorGrad = ctx.createLinearGradient(0, floorY, 0, state.h);
+      floorGrad.addColorStop(0, "#f5d7b3");
+      floorGrad.addColorStop(0.75, "#e6bd8d");
+      floorGrad.addColorStop(1, "#cfa06c");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, floorY, state.w, state.h - floorY);
+
+      ctx.strokeStyle = "rgba(168, 114, 66, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY + 18); ctx.lineTo(state.w, floorY + 18);
+      ctx.moveTo(0, floorY + 34); ctx.lineTo(state.w, floorY + 34);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#c89562";
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
       ctx.moveTo(0, floorY);
       ctx.lineTo(state.w, floorY);
       ctx.stroke();
 
+      // Pastel bunting flags draped cleanly on left & right corners below the awning
+      const flagColors = ["#ffb8c6", "#b8f0d8", "#fff0a3", "#d8c8ff", "#ffd1a8"];
+      const drawBunting = (x1, y1, x2, y2, count) => {
+        ctx.save();
+        ctx.strokeStyle = "#b88a68";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo((x1 + x2) / 2, Math.max(y1, y2) + 18, x2, y2);
+        ctx.stroke();
+        for (let i = 0; i < count; i++) {
+          const t1 = (i + 0.1) / count;
+          const t2 = (i + 0.9) / count;
+          const tm = (t1 + t2) / 2;
+          const px1 = x1 + (x2 - x1) * t1;
+          const py1 = y1 + (y2 - y1) * t1 + Math.sin(t1 * Math.PI) * 10;
+          const px2 = x1 + (x2 - x1) * t2;
+          const py2 = y1 + (y2 - y1) * t2 + Math.sin(t2 * Math.PI) * 10;
+          const pmx = (px1 + px2) / 2;
+          const pmy = (py1 + py2) / 2 + 22;
+          ctx.fillStyle = flagColors[i % flagColors.length];
+          ctx.beginPath();
+          ctx.moveTo(px1, py1);
+          ctx.lineTo(px2, py2);
+          ctx.lineTo(pmx, pmy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(107, 67, 43, 0.55)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+      drawBunting(0, hudH + 46, Math.min(220, state.w * 0.18), hudH + 22, 4);
+      drawBunting(state.w - Math.min(220, state.w * 0.18), hudH + 22, state.w, hudH + 46, 4);
+
+      // 5 Pastel Ice-Cream Dispenser Nozzles hanging cleanly BELOW the awning!
+      const nozzlePalettes = [
+        { body: "#ffcad4", trim: "#f497a9", stroke: "#b86b7a" },
+        { body: "#c4f0df", trim: "#8dd6bc", stroke: "#5a9a84" },
+        { body: "#fff0a6", trim: "#f5d76e", stroke: "#b59632" },
+        { body: "#dfd4fc", trim: "#bca8f0", stroke: "#7f68b5" },
+        { body: "#ffd9bc", trim: "#f5b584", stroke: "#b57749" }
+      ];
+
       for (let i = 0; i < state.lanes; i++) {
         const lx = getLaneX(i);
         const puff = state.nozzlePuffs[i] || 0;
-        const nozzleY = 74 + puff * 7;
+        const pal = nozzlePalettes[i % nozzlePalettes.length];
+        const baseTop = hudH + 18;
+        const nozzleBot = baseTop + 46 + puff * 6;
 
         ctx.save();
-        ctx.fillStyle = "#f1f3f5";
-        ctx.strokeStyle = "#432818";
-        ctx.lineWidth = 3;
+        ctx.fillStyle = pal.body;
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 2.6;
+        // Upper collar
         ctx.beginPath();
-        ctx.roundRect(lx - 22, 0, 44, nozzleY, [0, 0, 12, 12]);
+        ctx.roundRect(lx - 30, baseTop, 60, 22, 8);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = i % 2 === 0 ? "#ffb8c2" : "#a5d8ff";
+        // Mid tier
+        ctx.fillStyle = pal.trim;
         ctx.beginPath();
-        ctx.roundRect(lx - 28, nozzleY - 12, 56, 15, 7);
+        ctx.roundRect(lx - 21, baseTop + 18, 42, 14, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nozzle tip
+        ctx.fillStyle = pal.body;
+        ctx.beginPath();
+        ctx.roundRect(lx - 13, baseTop + 29, 26, nozzleBot - (baseTop + 29), [2, 2, 7, 7]);
         ctx.fill();
         ctx.stroke();
 
         if (puff > 0.05) {
-          ctx.globalAlpha = puff * 0.7;
+          ctx.globalAlpha = puff * 0.72;
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(lx - 14, nozzleY + 10, 10 * puff, 0, Math.PI * 2);
-          ctx.arc(lx + 14, nozzleY + 10, 10 * puff, 0, Math.PI * 2);
+          ctx.arc(lx - 12, nozzleBot + 8, 9 * puff, 0, Math.PI * 2);
+          ctx.arc(lx + 12, nozzleBot + 8, 9 * puff, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
+      }
+
+      // Scalloped Pink-and-White Ice Cream Shop Awning directly BELOW the 62px HUD bar!
+      const stripeW = 48;
+      const awH = 20;
+      const numStripes = Math.ceil(state.w / stripeW) + 1;
+      for (let i = 0; i < numStripes; i++) {
+        const sx = i * stripeW;
+        const isPink = i % 2 === 0;
+        ctx.fillStyle = isPink ? "#f7aebc" : "#fffdf9";
+        ctx.fillRect(sx, hudH, stripeW, awH);
+
+        ctx.beginPath();
+        ctx.arc(sx + stripeW / 2, hudH + awH, stripeW / 2, 0, Math.PI, false);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(186, 124, 136, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
       }
     }
 
@@ -3059,12 +3311,25 @@
 
       drawBackground();
 
+      const floorY = state.h - 48;
+
+      // Aligned soft floor shadows directly beneath every falling scoop!
+      for (const s of state.scoops) {
+        const progress = clamp((s.y - 120) / Math.max(1, floorY - 120), 0.15, 1);
+        ctx.save();
+        ctx.fillStyle = `rgba(110, 72, 40, ${(0.08 + progress * 0.14).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(s.x, floorY + 20, s.rx * (0.42 + progress * 0.36), 8 + progress * 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
       for (const sp of state.splats) {
         ctx.save();
         ctx.globalAlpha = Math.min(1, sp.life / sp.maxLife);
         ctx.fillStyle = sp.color;
         ctx.beginPath();
-        ctx.ellipse(sp.x, sp.y, sp.r, sp.r * 0.32, 0, 0, Math.PI * 2);
+        ctx.ellipse(sp.x, floorY + 20, sp.r, sp.r * 0.3, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -3074,17 +3339,17 @@
       }
 
       const { scale, playerY } = getPlayerMetrics();
-      const tilt = clamp(state.playerVelX * 0.00024, -0.18, 0.18);
+      const tilt = clamp(state.playerVelX * 0.00018, -0.14, 0.14);
       if (state.invulnTimer > 0 && Math.floor(state.invulnTimer * 16) % 2 === 0) {
         ctx.globalAlpha = 0.65;
       }
-      drawHedgie(ctx, state.playerX, playerY, scale, {
+      drawHedgie(ctx, state.playerX, playerY, scale * 0.94, {
         mood: state.mood,
         tilt,
         walkPhase: state.walkPhase,
         rainbow: state.rainbowTimer > 0,
         stackedScoops: state.stackedScoops,
-        sideCone: false
+        cartMode: true
       });
       ctx.globalAlpha = 1;
 
@@ -3092,8 +3357,8 @@
         ctx.save();
         ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
         ctx.fillStyle = p.color;
-        ctx.strokeStyle = "#432818";
-        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = "#5a3825";
+        ctx.lineWidth = 1.6;
         ctx.translate(p.x, p.y);
         if (p.shape === "star") {
           ctx.beginPath();
@@ -3121,7 +3386,7 @@
           ctx.save();
           ctx.globalAlpha = clamp(pop.life / Math.min(0.45, pop.maxLife), 0, 1);
           const fontSize = clamp(state.w * 0.03, 24, 36);
-          ctx.font = `bold ${fontSize}px "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif`;
+          ctx.font = `700 ${fontSize}px "Fredoka", "Nunito", "Arial Rounded MT Bold", sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.lineWidth = 6;
@@ -3264,18 +3529,18 @@
         btnSpeed.className = "pill-btn speed-normal";
       }
 
-      btnSound.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      btnSound.textContent = soundOn ? "🔊" : "🔇";
       btnSound.classList.toggle("off", !soundOn);
       hudSoundBtn.textContent = soundOn ? "🔊" : "🔇";
 
       if (voiceMode === "uk") {
-        btnVoice.textContent = "🗣️ Voice: UK";
+        btnVoice.textContent = "🗣️ UK";
         btnVoice.classList.remove("off");
       } else if (voiceMode === "us") {
-        btnVoice.textContent = "🗣️ Voice: US";
+        btnVoice.textContent = "🗣️ US";
         btnVoice.classList.remove("off");
       } else {
-        btnVoice.textContent = "🗣️ Voice: OFF";
+        btnVoice.textContent = "🔇 Voice";
         btnVoice.classList.add("off");
       }
     }

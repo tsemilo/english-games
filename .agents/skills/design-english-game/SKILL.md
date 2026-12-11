@@ -40,7 +40,7 @@ description: >-
 
 ## 階段二：生成單一獨立 HTML 遊戲
 
-當老師確認設計方案後，請在工作區根目錄（`C:\Users\M\.gemini\antigravity\scratch\english-games\`）建立單一 `.html` 檔案，並確保符合以下技術與體驗標準：
+當老師確認設計方案後，請在工作區根目錄（`C:\Users\M\.gemini\antigravity\scratch\english-games-studio\`）建立單一 `.html` 檔案，並確保符合以下技術與體驗標準：
 
 ### 1. 版面與觸控體驗（電子黑板 + iPad Safari）
 - 單一檔案完整運作（CSS 與 JS 內嵌於 `<style>` 和 `<script>`），不依賴外部 CDN（避免教室網路不穩）。

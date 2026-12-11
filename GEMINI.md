@@ -58,7 +58,7 @@
 6. **必須等待老師明確確認設計方向與視覺效果圖**（例如：「就這樣做」、「可以生成了」），才進入階段二。
 
 ### 階段二：生成獨立網頁遊戲、實測並自動推送至 GitHub
-1. 確認細節後，**直接**在本工作區根目錄（`C:\Users\M\.gemini\antigravity\scratch\english-games\`）內生成**單一獨立的 `.html` 檔案**（免安裝、免網路伺服器，所有圖片與資源盡量以 Base64 內嵌離線運作，確保教室網路不穩也能流暢使用）。
+1. 確認細節後，**直接**在本工作區根目錄（`C:\Users\M\.gemini\antigravity\scratch\english-games-studio\`）內生成**單一獨立的 `.html` 檔案**（免安裝、免網路伺服器，所有圖片與資源盡量以 Base64 內嵌離線運作，確保教室網路不穩也能流暢使用）。
 2. 檔名格式建議：`p2_<topic>.html` / `p2a-<topic>.html` 或 `p6_<topic>.html` / `p6-<topic>.html`（全小寫與底線／連字號為主，方便網址嵌入）。
 3. **素材與可列印延伸**：
    - 若遊戲需要可愛插圖或單字圖卡，可使用 `image-generator` 生成圖片（原始素材可留存於 `games/assets/`）。
@@ -66,16 +66,16 @@
 4. **內建瀏覽器實測（必做）**：遊戲生成後，必須呼叫 `browser` 子代理開啟該 `.html` 檔案，分別檢查**課室電子黑板（寬螢幕）**與 **iPad 尺寸**下的按鈕大小、文字清晰度、互動操作與版面是否跑版，確認正常後才繼續。
 5. 遊戲實測完成後，再次從**學生視角檢視成品**（操作順暢度、難度坡度、趣味性），若有可微調優化之處可順帶提醒老師。
 6. **生成／修改後立即自動上載 GitHub（老師已設定）**：
-   - 實測確認正常後，**無需等待老師提醒**，直接在本工作區執行 `git pull --ff-only`、`git add`、`git commit` 與 `git push origin main`，立即同步至 GitHub Repository **`tsemilo/english-games`**。
-   - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games/<檔名>.html`。
+   - 實測確認正常後，**無需等待老師提醒**，直接在本工作區執行 `git pull --ff-only`、`git add`、`git commit` 與 `git push origin main`，立即同步至 GitHub Repository **`tsemilo/english-games-studio`**。
+   - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 7. 遊戲技術與課室體驗標準：
    - **電子黑板與 iPad 雙棲**：大按鈕、高對比、RWD 自適應排版、純觸控/點擊友善（不依賴滑鼠懸停 hover）。
    - **英語語音輔助**：優先內建瀏覽器 `Web Speech API`（`speechSynthesis`）英文朗讀功能，並提供開關／重聽按鈕。
    - **友善容錯**：答錯時給予鼓勵與提示（或「再試一次」），避免強硬扣分打擊較弱學生。
    - **老師控制列**：提供「重新開始」、「靜音開關」、「提示開關」或「顯示學習重點回顧」等實用小功能。
 8. **GitHub Pages 課堂發佈目標（老師已設定）**：
-   - 遊戲完成並實測後，統一發佈於 GitHub Repository **`tsemilo/english-games`**（`https://github.com/tsemilo/english-games`）的根目錄。
-   - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games/<檔名>.html`。
+   - 遊戲完成並實測後，統一發佈於 GitHub Repository **`tsemilo/english-games-studio`**（`https://github.com/tsemilo/english-games-studio`）的根目錄。
+   - 對應之 Google Sites 內嵌網址格式為：`https://tsemilo.github.io/english-games-studio/<檔名>.html`。
 9. **Google Sites 遊戲大廳同步更新（老師已設定）**：
    - 老師的 Google Sites 編輯器位置：`https://sites.google.com/d/1CcK2sjctO4yrmOXaZjxUs02VPQrEYzf5/edit`。
    - 新遊戲上傳至 `tsemilo/english-games` 後，可協助於 Google Sites 對應年級選單（`P2 Games` 或 `P6 Games`）新增 **Full page embed** 分頁嵌入該網址，並於 **Home** 遊戲大廳新增遊戲卡片（含實機畫面截圖、標題、簡短說明與 Play 按鈕；圖片存於 `site-assets/` 供老師上傳）。

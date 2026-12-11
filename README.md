@@ -1,6 +1,6 @@
 # 🏫 小學英文課堂遊戲工作室 (English Games Studio)
 
-這是整合後的專屬 Antigravity 遊戲設計與發布工作區（已連接 GitHub Pages：`https://tsemilo.github.io/english-games/`）。系統已經記住您的**小二**與**小六**學生特性，以及您希望的**「先討論構思、確認風格效果圖與教學建議，確認後才生成遊戲」**工作流程。
+這是整合後的專屬 Antigravity 遊戲設計與發布工作區（已連接 GitHub Pages：`https://tsemilo.github.io/english-games-studio/`）。系統已經記住您的**小二**與**小六**學生特性，以及您希望的**「先討論構思、確認風格效果圖與教學建議，確認後才生成遊戲」**工作流程。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ### 步驟 1：打開這個工作區
 在 Antigravity 中開啟資料夾：
-`C:\Users\M\.gemini\antigravity\scratch\english-games`
+`C:\Users\M\.gemini\antigravity\scratch\english-games-studio`
 
 ### 步驟 2：輸入您的課堂需求
 您可以直接打字，或複製 [new-game-template.md](./prompts/new-game-template.md) 裡的範本填寫：
@@ -41,4 +41,4 @@
 ### 步驟 3：討論構思與確認視覺效果圖
 Antigravity **不會馬上寫程式**，而是會先為您整理教學建議、學生視角試玩，並依 `STYLE_REFERENCE.md` 生成 16:9 介面效果圖給您確認。
 
-等您覺得構思與視覺都滿意了，只要說：**「可以了，請幫我生成遊戲！」**，系統就會在根目錄產生完整的 `.html` 遊戲檔、用內建瀏覽器實測，並自動推送至 GitHub `tsemilo/english-games`。
+等您覺得構思與視覺都滿意了，只要說：**「可以了，請幫我生成遊戲！」**，系統就會在根目錄產生完整的 `.html` 遊戲檔、用內建瀏覽器實測，並自動推送至 GitHub `tsemilo/english-games-studio`。

@@ -167,17 +167,17 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 12px 20px 6px 20px;
+    padding: 8px 20px 4px 20px;
     flex-shrink: 0;
-    min-height: 64px;
+    min-height: 54px;
   }
 
   .golden-ticket {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 18px;
-    padding: 9px 28px;
+    gap: 16px;
+    padding: 7px 26px;
     background: linear-gradient(180deg, #fce8a8 0%, #f2cb72 55%, #e5b656 100%);
     border: 2.5px solid #be872c;
     border-radius: 12px;
@@ -211,7 +211,7 @@
   }
 
   .ticket-label {
-    font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+    font-size: clamp(1rem, 1.38vw, 1.28rem);
     font-weight: 700;
     color: #5a3818;
     letter-spacing: 0.3px;
@@ -225,8 +225,8 @@
   }
 
   .star-item {
-    width: clamp(24px, 2.3vw, 31px);
-    height: clamp(24px, 2.3vw, 31px);
+    width: clamp(22px, 2.15vw, 29px);
+    height: clamp(22px, 2.15vw, 29px);
     cursor: pointer;
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: inline-flex;
@@ -249,7 +249,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 46px 8px 46px;
+    padding: 4px 40px 6px 40px;
     min-height: 0;
   }
 
@@ -259,15 +259,15 @@
     width: 100%;
     max-width: 1180px;
     height: 100%;
-    max-height: 520px;
+    max-height: 495px;
     background: var(--bg-card);
     border: 3px solid #dcc49d;
-    border-radius: 28px;
+    border-radius: 26px;
     box-shadow:
       inset 0 0 0 6px #fffdf8,
       inset 0 0 0 8px rgba(214, 184, 138, 0.38),
       var(--shadow-warm);
-    padding: 26px 34px;
+    padding: 20px 30px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -449,6 +449,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: 4px;
+  }
+  .options-row.two-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .opt-btn {
@@ -892,7 +896,10 @@
   <!-- Top Navigation Tabs -->
   <header class="top-nav">
     <nav class="nav-tabs" aria-label="Game Sections">
-      <button class="nav-tab active" data-tab="warmup" onclick="switchTab('warmup')">
+      <button class="nav-tab active" data-tab="keypoints" onclick="switchTab('keypoints')">
+        <span class="tab-sparkle">✦</span> Key Points
+      </button>
+      <button class="nav-tab" data-tab="warmup" onclick="switchTab('warmup')">
         <span class="tab-sparkle">✦</span> Warm-up
       </button>
       <button class="nav-tab" data-tab="compare" onclick="switchTab('compare')">
@@ -1519,12 +1526,153 @@ const STAGE2_QUESTIONS = [
   }
 ];
 
+const COMPARE_QUESTIONS = [
+  {
+    id: 'c1',
+    img: 'charlie',
+    badge: 'Compare · Real or Unreal?',
+    successMsg: "Correct! That's an Unreal Situation (Conditional 2)!",
+    sentenceTokens: [
+      { t: 'If I ' },
+      { t: 'were', clue: true },
+      { t: ' Charlie, I ' },
+      { t: 'would', clue: true },
+      { t: ' invite my friends to the chocolate factory.' }
+    ],
+    blanks: [
+      {
+        options: ['🌤️ Real Situation', '✨ Unreal Situation'],
+        answer: '✨ Unreal Situation',
+        tips: {
+          '🌤️ Real Situation': "Can you really become Charlie from the story? Look at 'were' and 'would'!"
+        }
+      }
+    ]
+  },
+  {
+    id: 'c2',
+    img: 'rainy',
+    badge: 'Compare · Real or Unreal?',
+    successMsg: "Correct! That's a Real Situation (Conditional 1)!",
+    sentenceTokens: [
+      { t: 'If it ' },
+      { t: 'is', clue: true },
+      { t: ' rainy ' },
+      { t: 'tomorrow', clue: true },
+      { t: ', I ' },
+      { t: 'will', clue: true },
+      { t: ' take my yellow umbrella.' }
+    ],
+    blanks: [
+      {
+        options: ['🌤️ Real Situation', '✨ Unreal Situation'],
+        answer: '🌤️ Real Situation',
+        tips: {
+          '✨ Unreal Situation': "Rain tomorrow can really happen! Look at 'is' and 'will'."
+        }
+      }
+    ]
+  },
+  {
+    id: 'c3',
+    img: 'superhero',
+    badge: 'Compare · Real or Unreal?',
+    successMsg: "Correct! That's an Unreal Situation (Conditional 2)!",
+    sentenceTokens: [
+      { t: 'If I ' },
+      { t: 'were', clue: true },
+      { t: ' a superhero, I ' },
+      { t: 'would', clue: true },
+      { t: ' fly to school every morning.' }
+    ],
+    blanks: [
+      {
+        options: ['🌤️ Real Situation', '✨ Unreal Situation'],
+        answer: '✨ Unreal Situation',
+        tips: {
+          '🌤️ Real Situation': "Can we really fly like a superhero? Look at 'were' and 'would'!"
+        }
+      }
+    ]
+  },
+  {
+    id: 'c4',
+    img: 'charlie',
+    badge: 'Compare · Real or Unreal?',
+    successMsg: "Correct! That's a Real Situation (Conditional 1)!",
+    sentenceTokens: [
+      { t: 'If I ' },
+      { t: 'am', clue: true },
+      { t: ' free ' },
+      { t: 'tonight', clue: true },
+      { t: ', I ' },
+      { t: 'will', clue: true },
+      { t: ' eat a chocolate bar.' }
+    ],
+    blanks: [
+      {
+        options: ['🌤️ Real Situation', '✨ Unreal Situation'],
+        answer: '🌤️ Real Situation',
+        tips: {
+          '✨ Unreal Situation': "Being free tonight is really possible! Look at 'am' and 'will'."
+        }
+      }
+    ]
+  },
+  {
+    id: 'c5',
+    img: 'wonka',
+    badge: 'Compare · Real or Unreal?',
+    successMsg: "Correct! That's an Unreal Situation (Conditional 2)!",
+    sentenceTokens: [
+      { t: 'If he ' },
+      { t: 'were', clue: true },
+      { t: ' Mr Wonka, he ' },
+      { t: 'would', clue: true },
+      { t: ' make popcorn ice cream.' }
+    ],
+    blanks: [
+      {
+        options: ['🌤️ Real Situation', '✨ Unreal Situation'],
+        answer: '✨ Unreal Situation',
+        tips: {
+          '🌤️ Real Situation': "He is not really Mr Wonka! Look at 'were' and 'would'."
+        }
+      }
+    ]
+  },
+  {
+    id: 'c6',
+    img: 'augustus',
+    badge: 'Compare · Real or Unreal?',
+    successMsg: "Correct! That's a Real Situation (Conditional 1)!",
+    sentenceTokens: [
+      { t: 'If Augustus ' },
+      { t: 'is', clue: true },
+      { t: ' greedy ' },
+      { t: 'at dinner', clue: true },
+      { t: ', he ' },
+      { t: 'will', clue: true },
+      { t: ' get a stomachache.' }
+    ],
+    blanks: [
+      {
+        options: ['🌤️ Real Situation', '✨ Unreal Situation'],
+        answer: '🌤️ Real Situation',
+        tips: {
+          '✨ Unreal Situation': "Getting a stomachache from eating too much can really happen! Look at 'is' and 'will'."
+        }
+      }
+    ]
+  }
+];
+
 const STATE = {
-  tab: 'warmup',
+  tab: 'keypoints',
   soundOn: true,
-  compareRevealed: false,
-  idx: { warmup: 0, stage1: 0, stage2: 0 },
-  clueOn: { warmup: false, stage1: false, stage2: false },
+  keyPointsRevealed: true,
+  idx: { warmup: 0, compare: 0, stage1: 0, stage2: 0 },
+  clueOn: { warmup: false, compare: false, stage1: false, stage2: false },
   // progress[qId] = { step: 0, filled: [], done: false, wrongOpts: [], tip: '' }
   progress: {}
 };
@@ -1632,6 +1780,7 @@ function animateConfetti() {
 // Helpers
 function getBank(tab) {
   if (tab === 'warmup') return WARMUP_QUESTIONS;
+  if (tab === 'compare') return COMPARE_QUESTIONS;
   if (tab === 'stage1') return STAGE1_QUESTIONS;
   if (tab === 'stage2') return STAGE2_QUESTIONS;
   return [];
@@ -1689,7 +1838,6 @@ function jumpToQuestion(i) {
 }
 
 function prevQuestion() {
-  const bank = getBank(STATE.tab);
   if (STATE.idx[STATE.tab] > 0) {
     playClick();
     STATE.idx[STATE.tab]--;
@@ -1706,8 +1854,8 @@ function nextQuestion() {
     STATE.clueOn[STATE.tab] = false;
     renderAll();
   } else {
-    // End of section: check if all done or advance to next tab
     if (STATE.tab === 'warmup') switchTab('compare');
+    else if (STATE.tab === 'compare') switchTab('stage1');
     else if (STATE.tab === 'stage1') switchTab('stage2');
     else showCelebrate('stage2');
   }
@@ -1719,9 +1867,9 @@ function toggleClue() {
   renderAll();
 }
 
-function toggleCompareReveal() {
-  STATE.compareRevealed = !STATE.compareRevealed;
-  if (STATE.compareRevealed) playReveal();
+function toggleKeyPointsReveal() {
+  STATE.keyPointsRevealed = !STATE.keyPointsRevealed;
+  if (STATE.keyPointsRevealed) playReveal();
   else playClick();
   renderAll();
 }
@@ -1739,18 +1887,15 @@ function handleOptionClick(opt, btnEl) {
     prog.tip = '';
 
     if (prog.step < q.blanks.length - 1) {
-      // Advance to Step 2 in Double-Blank question
       prog.step++;
       playStepDing();
       renderAll();
     } else {
-      // Question Completed!
       prog.done = true;
       playCorrect();
       launchConfetti(32);
       renderAll(true);
 
-      // Check if entire stage is now completed
       const allDone = bank.every(item => getProg(item).done);
       if (allDone && (STATE.tab === 'stage1' || STATE.tab === 'stage2')) {
         setTimeout(() => showCelebrate(STATE.tab), 750);
@@ -1804,12 +1949,11 @@ function closeCelebrate() {
 
 // Rendering
 function renderTicketBar(popCurrent = false) {
-  const bar = document.getElementById('goldenTicketBar');
   const label = document.getElementById('ticketLabel');
   const starsEl = document.getElementById('ticketStars');
 
-  if (STATE.tab === 'compare') {
-    label.textContent = '🍫 Spot the Difference: Left vs. Right';
+  if (STATE.tab === 'keypoints') {
+    label.textContent = '📖 Unit Key Points: Conditional 1 vs. Conditional 2';
     starsEl.innerHTML = '';
     return;
   }
@@ -1826,8 +1970,8 @@ function renderTicketBar(popCurrent = false) {
   }).join('');
 }
 
-function renderCompare() {
-  const rev = STATE.compareRevealed;
+function renderKeyPoints() {
+  const rev = STATE.keyPointsRevealed;
   const content = document.getElementById('cardContent');
   content.innerHTML = `
     <div class="compare-wrap${rev ? ' show-reveal' : ''}">
@@ -1915,6 +2059,7 @@ function renderQuiz() {
     : '';
 
   // Option buttons for current active blank
+  const isTwoCols = activeBlank.options.length === 2;
   const optsHtml = activeBlank.options.map((opt, i) => {
     const isWrong = prog.wrongOpts.includes(opt);
     const isCorrect = prog.done && opt === activeBlank.answer;
@@ -1925,7 +2070,8 @@ function renderQuiz() {
   // Feedback area
   let feedbackHtml = '';
   if (prog.done) {
-    feedbackHtml = `<div class="feedback-pill success"><span>🌟</span><span>Brilliant! That's the right verb!</span></div>`;
+    const msg = q.successMsg || "Brilliant! That's the right verb!";
+    feedbackHtml = `<div class="feedback-pill success"><span>🌟</span><span>${msg}</span></div>`;
   } else if (prog.tip) {
     feedbackHtml = `<div class="feedback-pill tip"><span>💡</span><span>${prog.tip}</span></div>`;
   }
@@ -1940,7 +2086,7 @@ function renderQuiz() {
         <span class="part-badge">${q.badge}</span>
         <div class="sentence-box">${sentHtml}</div>
         ${stepDividerHtml}
-        <div class="options-row">${optsHtml}</div>
+        <div class="options-row${isTwoCols ? ' two-cols' : ''}">${optsHtml}</div>
         <div class="feedback-area">${feedbackHtml}</div>
       </div>
     </div>
@@ -1949,12 +2095,11 @@ function renderQuiz() {
 
 function renderBottomDock() {
   const dock = document.getElementById('bottomDock');
-  if (STATE.tab === 'compare') {
-    const rev = STATE.compareRevealed;
+  if (STATE.tab === 'keypoints') {
+    const rev = STATE.keyPointsRevealed;
     dock.innerHTML = `
-      <button class="dock-btn" onclick="switchTab('warmup')">← Warm-up</button>
-      <button class="dock-btn primary-action" onclick="toggleCompareReveal()">${rev ? '🙈 Hide Labels' : '✨ Reveal Type 1 & 2'}</button>
-      <button class="dock-btn" onclick="switchTab('stage1')">Stage 1 →</button>
+      <button class="dock-btn" onclick="toggleKeyPointsReveal()">${rev ? '🙈 Hide Labels' : '✨ Show Key Points'}</button>
+      <button class="dock-btn primary-action" onclick="switchTab('warmup')">Start Warm-up →</button>
     `;
     return;
   }
@@ -1965,7 +2110,7 @@ function renderBottomDock() {
   const isFirst = idx === 0;
   const isLast = idx === bank.length - 1;
   const nextText = isLast
-    ? (STATE.tab === 'warmup' ? 'Compare →' : STATE.tab === 'stage1' ? 'Stage 2 →' : 'Finish ✨')
+    ? (STATE.tab === 'warmup' ? 'Compare →' : STATE.tab === 'compare' ? 'Stage 1 →' : STATE.tab === 'stage1' ? 'Stage 2 →' : 'Finish ✨')
     : 'Next →';
 
   dock.innerHTML = `
@@ -1977,15 +2122,16 @@ function renderBottomDock() {
 
 function renderAll(popCurrent = false) {
   renderTicketBar(popCurrent);
-  if (STATE.tab === 'compare') renderCompare();
+  if (STATE.tab === 'keypoints') renderKeyPoints();
   else renderQuiz();
   renderBottomDock();
 }
 
 // Keyboard shortcuts for classroom clicker / keyboard
 document.addEventListener('keydown', (e) => {
-  if (STATE.tab === 'compare') {
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleCompareReveal(); }
+  if (STATE.tab === 'keypoints') {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleKeyPointsReveal(); }
+    else if (e.key === 'ArrowRight') switchTab('warmup');
     return;
   }
   if (e.key === 'ArrowLeft') prevQuestion();
